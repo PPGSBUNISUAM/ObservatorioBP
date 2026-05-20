@@ -1,0 +1,1877 @@
+---
+title: Programa
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    css:
+      - ./CSS/generic.css
+      - ./CSS/logo-above-toc.css
+      - ./CSS/main-color.css
+      - ./CSS/narrow-margins.css
+      - ./CSS/responsive.css
+---
+
+<!--set up-->
+```{r setup, include = FALSE, echo = FALSE, warning = FALSE, message = FALSE, fig.align = 'center', out.width = "100%", results = "hide"}
+knitr::opts_chunk$set(
+  echo = FALSE,
+  warning = FALSE,
+  message = FALSE,
+  fig.align = 'center',
+  results = 'asis',
+  include = TRUE,
+  out.width = "100%",
+  knitr.kable.NA = '',
+  knitr.table.format = ifelse(knitr::is_html_output(), "html", "latex"),
+  webshot = "webshot",
+  dev = "png"
+)
+```
+
+<!--load caches-->
+```{r load-caches, echo = FALSE, include = FALSE}
+folders <- list.dirs(file.path("cache/"), full.names = FALSE, recursive = FALSE)
+for(folder in folders){
+    knitr::load_cache(label = folder, path = paste0(file.path("cache", folder), "/"))
+}
+```
+
+<!--script for inserting LOGO ABOVE THE TOC-->
+```{js}
+$(document).ready(function() {
+  $('#TOC').parent().prepend('<div id=\"nav_logo\"><img src="PPG/Images/logo-programa.png"></div>');
+  });
+```
+
+<!--script for sharing-->
+<p align="right">
+```{r share}
+home <- metadata$repository_url
+source("Scripts/social-media-sharing.R", local = knitr::knit_global())
+```
+</p>
+
+<br>
+
+## **Área de avaliação** {#area-avaliacao .tabset}
+
+<!--script for generating HORIZONTAL LINE-->
+<hr style="height:2px;border-width:0;color:black;background-color:black">
+
+```{r, eval = !has.area.capes}
+cat('<br>')
+```
+
+```{r area-capes, eval = has.area.capes}
+area.capes <-
+  readxl::read_excel("PPG/Área CAPES.xlsx",
+             sheet = "CAPES",
+             col_types = c("text"))
+
+Abrir <- matrix(NA, nrow = dim(area.capes)[1])
+colnames(Abrir) <- "Abrir"
+# add hyperlinks
+for (i in 1:dim(area.capes)[1]) {
+  if (!is.na(area.capes[i, ncol(area.capes)])) {
+    Abrir[i] <-
+      paste0('<a href="',
+             area.capes[i, ncol(area.capes)],
+             '" target="_blank"',
+             '>',
+             # fontawesome icon
+             fontawesome::fa("up-right-from-square"),
+             '</a>')
+  }
+}
+area.capes <- cbind(area.capes[,-ncol(area.capes)], Abrir)
+
+# print tables
+source("Scripts/table-with-buttons.R", local = knitr::knit_global())
+create_dt(area.capes, title = "Programa - Área CAPES")
+
+source("Scripts/fonte-sucupira.R", local = knitr::knit_global())
+```
+
+<br>
+
+## **Área de concentração** {#area-concentracao .tabset}
+
+<!--script for generating HORIZONTAL LINE-->
+<hr style="height:2px;border-width:0;color:black;background-color:black">
+
+### **Atual**
+
+```{r area-concetracao, eval = has.dados.cadastrais}
+area.raw <-
+  readxl::read_excel("PPG/Dados Cadastrais.xlsx",
+                     sheet = "AC",
+                     col_types = c("text"))
+area.raw$Fim <- NULL
+area.ativas <- area.raw
+
+# print tables
+ids <- order(area.ativas$'Área de Concentração', decreasing = FALSE)
+area.ativas <- area.ativas[ids, ]
+
+# print tables
+source("Scripts/table-with-buttons.R", local = knitr::knit_global())
+create_dt(area.ativas, title = "Programa - Áreas de Concentração - Ativas")
+
+source("Scripts/fonte-sucupira.R", local = knitr::knit_global())
+```
+
+<br>
+
+### **Inativas**
+
+```{r area-concetracao-inativas, eval = has.dados.cadastrais}
+areas.raw <-
+  readxl::read_excel("PPG/Dados Cadastrais.xlsx",
+             sheet = "AC",
+             col_types = c("text"))
+areas.inativas <- areas.raw[!is.na(areas.raw$Fim),]
+areas.inativas <-
+  areas.inativas[order(areas.inativas$Fim, decreasing = TRUE),]
+
+# print tables
+ids <- order(areas.inativas$'Área de Concentração', decreasing = FALSE)
+areas.inativas <- areas.inativas[ids, ]
+
+# print tables
+source("Scripts/table-with-buttons.R", local = knitr::knit_global())
+create_dt(areas.inativas, title = "Programa - Áreas de Concentração - Inativas")
+
+source("Scripts/fonte-sucupira.R", local = knitr::knit_global())
+```
+
+<br>
+
+## **Linhas de pesquisa** {#linha-pesquisa .tabset}
+
+<!--script for generating HORIZONTAL LINE-->
+<hr style="height:2px;border-width:0;color:black;background-color:black">
+
+### **Atual**
+
+```{r linhas-de-pesquisa-atual, eval = has.dados.cadastrais}
+linhas.raw <-
+  readxl::read_excel("PPG/Dados Cadastrais.xlsx",
+             sheet = "LP",
+             col_types = c("text"))
+linhas.atual <- linhas.raw[is.na(linhas.raw$Fim),]
+linhas.atual$Fim <- NULL
+
+# print tables
+ids <- order(linhas.atual$'Linhas de Pesquisa', decreasing = FALSE)
+linhas.atual <- linhas.atual[ids, ]
+
+# print tables
+source("Scripts/table-with-buttons.R", local = knitr::knit_global())
+create_dt(linhas.atual, title = "Programa - Linhas de Pesquisa - Ativas")
+
+source("Scripts/fonte-sucupira.R", local = knitr::knit_global())
+```
+
+<br>
+
+### **Inativas**
+
+```{r linhas-de-pesquisa-inativas, eval = has.dados.cadastrais}
+linhas.raw <-
+  readxl::read_excel("PPG/Dados Cadastrais.xlsx",
+             sheet = "LP",
+             col_types = c("text"))
+linhas.inativas <- linhas.raw[!is.na(linhas.raw$Fim),]
+linhas.inativas <-
+  linhas.inativas[order(linhas.inativas$Fim, decreasing = TRUE),]
+
+# print tables
+ids <- order(linhas.inativas$'Linhas de Pesquisa', decreasing = FALSE)
+linhas.inativas <- linhas.inativas[ids, ]
+
+# print tables
+source("Scripts/table-with-buttons.R", local = knitr::knit_global())
+create_dt(linhas.inativas, title = "Programa - Linhas de Pesquisa - Inativas")
+
+source("Scripts/fonte-sucupira.R", local = knitr::knit_global())
+```
+
+<br>
+
+## **Projetos de pesquisa** {#projeto-pesquisa .tabset}
+
+<!--script for generating HORIZONTAL LINE-->
+<hr style="height:2px;border-width:0;color:black;background-color:black">
+
+### **Em andamento** {.tabset}
+
+```{r projetos-em-andamento, eval = has.sucupira.files}
+# projetos - membros
+sheet <- "Projetos - Membros"
+source("Scripts/read-xlsx-sucupira.R", local = knitr::knit_global())
+
+# get years
+source("Scripts/years-sucupira.R", local = knitr::knit_global())
+names(sucupira.list) <- as.character(anos)
+
+# get data from last Sucupira year available
+projetos.all <-
+  do.call(rbind.data.frame, sucupira.list[as.character(max(anos))])
+
+# 
+
+# filter ongoing projects only
+projetos <-
+  unique(projetos.all[projetos.all$`Membro Responsável` == "Sim" &
+                 projetos.all$Situação == "EM ANDAMENTO", ])
+
+# remove rows with all missing values
+projetos <- projetos[rowSums(is.na(projetos)) < ncol(projetos), ]
+
+table.projetos <-
+  data.frame(
+    projetos$`Identificador da Pessoa do Membro`,
+    projetos$`Área de Concentração`,
+    projetos$`Linha de Pesquisa`,
+    projetos$`Nome do Projeto de Pesquisa`,
+    projetos$`Natureza do Projeto de Pesquisa`,
+    projetos$`Data de Início`,
+    projetos$`Nome do Membro do Projeto`
+  )
+table.projetos <- table.projetos[order(table.projetos[, 1]),]
+
+colnames(table.projetos) <-
+  c("Identificador da Pessoa do Membro",
+    "Área de Concentração",
+    "Linha de Pesquisa",
+    "Projeto",
+    "Natureza",
+    "Início",
+    "Responsável"
+    )
+
+# docentes
+sheet <- "Docentes"
+source("Scripts/read-xlsx-sucupira.R", local = knitr::knit_global())
+docentes <- data.frame(
+  sucupira.raw$`Identificador da Pessoa`,
+  sucupira.raw$`País`
+)
+colnames(docentes) <- c("Identificador", "País")
+docentes <- unique(docentes)
+
+# posdocs
+sheet <- "Pós-Doc"
+source("Scripts/read-xlsx-sucupira.R", local = knitr::knit_global())
+posdocs <- data.frame(
+  sucupira.raw$`Identificador da Pessoa`,
+  sucupira.raw$`País`
+)
+colnames(posdocs) <- c("Identificador", "País")
+posdocs <- unique(posdocs)
+
+# participantes externos
+sheet <- "Participante Externo"
+source("Scripts/read-xlsx-sucupira.R", local = knitr::knit_global())
+externos <- data.frame(
+  sucupira.raw$`Identificador da Pessoa`,
+  sucupira.raw$`País`
+)
+colnames(externos) <- c("Identificador", "País")
+externos <- unique(externos)
+
+# bind all
+responsaveis <- rbind(docentes, posdocs, externos)
+
+if(!sjmisc::is_empty(table.projetos)){
+  # get País based on the docente's ID
+  table.projetos$País <- rep(NA, nrow(table.projetos))
+  for (i in 1:nrow(table.projetos)) {
+    table.projetos$País[i] <- unique(na.omit(
+      responsaveis$País[table.projetos$`Identificador da Pessoa do Membro`[i] == responsaveis$Identificador]
+    ))
+  }
+  
+  # drop 1st column
+  table.projetos$'Identificador da Pessoa do Membro' <- NULL
+  
+  # print tables
+  table.projetos[, 1] <-
+    as.vector(unlist(lapply(table.projetos[, 1], FUN = stringr::str_to_upper)))
+  table.projetos[, 2] <-
+    as.vector(unlist(lapply(table.projetos[, 2], FUN = stringr::str_to_upper)))
+  table.projetos[, 3] <-
+    as.vector(unlist(lapply(table.projetos[, 3], FUN = stringr::str_to_sentence)))
+  table.projetos[, 4] <-
+    as.vector(unlist(lapply(table.projetos[, 4], FUN = stringr::str_to_sentence)))
+  table.projetos[, 6] <-
+    as.vector(unlist(lapply(table.projetos[, 6], FUN = stringr::str_to_title)))
+}
+
+# sort by Área de concentração, Linha de pesquisa, Projeto de pesquisa
+table.projetos <- table.projetos[order(table.projetos[, 1], table.projetos[, 2], table.projetos[, 3]),]
+
+source("Scripts/table-with-buttons.R", local = knitr::knit_global())
+create_dt(table.projetos, title = "Programa - Projetos - Em andamento")
+
+source("Scripts/fonte-sucupira.R", local = knitr::knit_global())
+```
+
+<br>
+
+### **Encerrados** {.tabset}
+
+```{r projetos-encerrados, eval = has.sucupira.files}
+# projetos - membros
+sheet <- "Projetos - Membros"
+source("Scripts/read-xlsx-sucupira.R", local = knitr::knit_global())
+
+# get years
+source("Scripts/years-sucupira.R", local = knitr::knit_global())
+names(sucupira.list) <- as.character(anos)
+
+# Bind all sheets for disciplines
+periodos <- names(sucupira.list)[na.omit(match(anos, names(sucupira.list)))]
+projetos.all <- do.call(rbind.data.frame, sucupira.list[periodos])
+
+# filter CONCLUIDOS projects only
+projetos <-
+  unique(projetos.all[projetos.all$`Membro Responsável` == "Sim" &
+                 projetos.all$Situação != "EM ANDAMENTO", ])
+
+# remove rows with all missing values
+projetos <- projetos[rowSums(is.na(projetos)) < ncol(projetos), ]
+
+table.projetos <-
+  data.frame(
+    projetos$`Identificador da Pessoa do Membro`,
+    projetos$`Área de Concentração`,
+    projetos$`Linha de Pesquisa`,
+    projetos$`Nome do Projeto de Pesquisa`,
+    projetos$`Natureza do Projeto de Pesquisa`,
+    projetos$`Data de Início`,
+    projetos$`Data da Situação`,
+    projetos$`Nome do Membro do Projeto`
+  )
+table.projetos <- table.projetos[order(table.projetos[, 1]),]
+
+colnames(table.projetos) <-
+  c("Identificador da Pessoa do Membro",
+    "Área de Concentração",
+    "Linha de Pesquisa",
+    "Projeto",
+    "Natureza",
+    "Início",
+    "Fim",
+    "Responsável"
+    )
+
+# docentes
+sheet <- "Docentes"
+source("Scripts/read-xlsx-sucupira.R", local = knitr::knit_global())
+docentes <- data.frame(
+  sucupira.raw$`Identificador da Pessoa`,
+  sucupira.raw$`País`
+)
+colnames(docentes) <- c("Identificador", "País")
+docentes <- unique(docentes)
+
+# posdocs
+sheet <- "Pós-Doc"
+source("Scripts/read-xlsx-sucupira.R", local = knitr::knit_global())
+posdocs <- data.frame(
+  sucupira.raw$`Identificador da Pessoa`,
+  sucupira.raw$`País`
+)
+colnames(posdocs) <- c("Identificador", "País")
+posdocs <- unique(posdocs)
+
+# participantes externos
+sheet <- "Participante Externo"
+source("Scripts/read-xlsx-sucupira.R", local = knitr::knit_global())
+externos <- data.frame(
+  sucupira.raw$`Identificador da Pessoa`,
+  sucupira.raw$`País`
+)
+colnames(externos) <- c("Identificador", "País")
+externos <- unique(externos)
+
+# bind all
+responsaveis <- rbind(docentes, posdocs, externos)
+
+if(!sjmisc::is_empty(table.projetos)){
+  # get País based on the docente's ID
+  table.projetos$País <- rep(NA, nrow(table.projetos))
+  for (i in 1:nrow(table.projetos)) {
+    table.projetos$País[i] <- unique(na.omit(
+      responsaveis$País[table.projetos$`Identificador da Pessoa do Membro`[i] == responsaveis$Identificador]
+    ))
+  }
+  
+  # drop 1st column
+  table.projetos$'Identificador da Pessoa do Membro' <- NULL
+  
+  # print tables
+  table.projetos[, 1] <-
+    as.vector(unlist(lapply(table.projetos[, 1], FUN = stringr::str_to_upper)))
+  table.projetos[, 2] <-
+    as.vector(unlist(lapply(table.projetos[, 2], FUN = stringr::str_to_upper)))
+  table.projetos[, 3] <-
+    as.vector(unlist(lapply(table.projetos[, 3], FUN = stringr::str_to_sentence)))
+  table.projetos[, 4] <-
+    as.vector(unlist(lapply(table.projetos[, 4], FUN = stringr::str_to_sentence)))
+  table.projetos[, 7] <- 
+    as.vector(unlist(lapply(table.projetos[, 7], FUN = stringr::str_to_title)))
+}
+
+source("Scripts/table-with-buttons.R", local = knitr::knit_global())
+create_dt(table.projetos, title = "Programa - Projetos de Pesquisa - Encerrados")
+
+source("Scripts/fonte-sucupira.R", local = knitr::knit_global())
+```
+
+<br>
+
+## **Agendas de pesquisa** {#agendas-pesquisa .tabset}
+
+<!--script for generating HORIZONTAL LINE-->
+<hr style="height:2px;border-width:0;color:black;background-color:black">
+
+```{r, eval = !has.agendas.pesquisa}
+cat('<br>')
+```
+
+```{r agendas-pesquisa, eval = has.agendas.pesquisa}
+agendas <-
+  readxl::read_excel("PPG/Agendas de Pesquisa.xlsx",
+             sheet = "Agendas",
+             col_types = c("text"))
+
+Abrir <- matrix(NA, nrow = dim(agendas)[1])
+colnames(Abrir) <- "Abrir"
+# add hyperlinks
+for (i in 1:dim(agendas)[1]) {
+  if (!is.na(agendas[i, ncol(agendas)])) {
+    Abrir[i] <-
+      paste0('<a href="',
+             agendas[i, ncol(agendas)],
+             '" target="_blank"',
+             '>',
+             # fontawesome icon
+             fontawesome::fa("up-right-from-square"),
+             '</a>')
+  }
+}
+agendas <- cbind(agendas[,-ncol(agendas)], Abrir)
+
+# print tables
+source("Scripts/table-with-buttons.R", local = knitr::knit_global())
+create_dt(agendas, title = "Programa - Área CAPES")
+
+# print end of tab rows
+cat('\n\n')
+cat('**Fontes**: **PPG**')
+cat('<br><a style="float:right" href="#top"><b>Início &nbsp;</b>', fontawesome::fa("circle-arrow-up"), '</a><br>')
+```
+
+<br>
+
+## **Financiadores** {#financiadores .tabset}
+
+<!--script for generating HORIZONTAL LINE-->
+<hr style="height:2px;border-width:0;color:black;background-color:black">
+
+### **Projetos de pesquisa** {#financiadores-projetos .tabset}
+
+#### **Auxílio financeiro** {#auxilio-financeiro}
+
+```{r financiadores-sucupira-pp-auxilios, eval = has.sucupira.files}
+# projetos - membros
+sheet <- "Projetos - Financiadores"
+source("Scripts/read-xlsx-sucupira.R", local = knitr::knit_global())
+
+# get years
+source("Scripts/years-sucupira.R", local = knitr::knit_global())
+names(sucupira.list) <- as.character(anos)
+
+periodos <- names(sucupira.list)
+financiadores.all <- do.call(rbind.data.frame, sucupira.list[periodos])
+financiadores.all <- unique(financiadores.all)
+
+if (dim(financiadores.all)[1] != 0) {
+  # dplyr::select data
+  table.financiadores <- dplyr::select(financiadores.all,
+                                      c("Nome do Financiador",
+                                        "Natureza do Financiador",
+                                        "Data Início Financiador",
+                                        "Data Fim Financiador",
+                                        "Financiador Estrangeiro"))
+  
+  # revise foreing funders
+  table.financiadores$`Financiador Estrangeiro`[financiadores.all$`Tipo de Documento do Financiador` == "Pessoa Jurídica Estrangeira"] <- "Sim"
+  
+  table.financiadores <- table.financiadores[order(financiadores.all[, 1]), ]
+  # print tables
+  table.financiadores[, 1] <-
+    as.vector(unlist(lapply(table.financiadores[, 1], FUN = stringr::str_to_upper)))
+  table.financiadores[, 2] <-
+    as.vector(unlist(lapply(table.financiadores[, 2], FUN = stringr::str_to_sentence)))
+
+  # remove duplicated entries
+  table.financiadores <- table.financiadores[!duplicated(table.financiadores),]
+  
+  # select only outros auxílios
+  table.financiadores <- table.financiadores[table.financiadores$`Natureza do Financiador` != "Bolsa", ]
+  
+  colnames(table.financiadores) <-
+    c("Agência",
+      "Natureza",
+      "Início",
+      "Fim",
+      "Estrangeiro")
+  table.financiadores <- table.financiadores[order(table.financiadores$Início, table.financiadores$Fim, table.financiadores$Agência, decreasing = FALSE), ]
+  
+  source("Scripts/table-with-buttons.R", local = knitr::knit_global())
+  create_dt(table.financiadores, title = "Programa - Financiadores - Projetos de Pesquisa - Auxílios")
+} else {
+  cat('\n\n')
+  cat('\n\n')
+}
+
+source("Scripts/fonte-sucupira.R", local = knitr::knit_global())
+```
+
+<br>
+
+#### **Bolsas** {#bolsas}
+
+```{r financiadores-sucupira-pp-bolsas, eval = has.sucupira.files}
+# projetos - membros
+sheet <- "Projetos - Financiadores"
+source("Scripts/read-xlsx-sucupira.R", local = knitr::knit_global())
+
+# get years
+source("Scripts/years-sucupira.R", local = knitr::knit_global())
+names(sucupira.list) <- as.character(anos)
+
+periodos <- names(sucupira.list)
+financiadores.all <- do.call(rbind.data.frame, sucupira.list[periodos])
+financiadores.all <- unique(financiadores.all)
+
+if (dim(financiadores.all)[1] != 0) {
+  # dplyr::select data
+  table.financiadores <- dplyr::select(financiadores.all,
+                                      c("Nome do Financiador",
+                                        "Natureza do Financiador",
+                                        "Data Início Financiador",
+                                        "Data Fim Financiador",
+                                        "Financiador Estrangeiro"))
+  
+  # revise foreing funders
+  table.financiadores$`Financiador Estrangeiro`[financiadores.all$`Tipo de Documento do Financiador` == "Pessoa Jurídica Estrangeira"] <- "Sim"
+  
+  table.financiadores <- table.financiadores[order(financiadores.all[, 1]), ]
+  # print tables
+  table.financiadores[, 1] <-
+    as.vector(unlist(lapply(table.financiadores[, 1], FUN = stringr::str_to_upper)))
+  table.financiadores[, 2] <-
+    as.vector(unlist(lapply(table.financiadores[, 2], FUN = stringr::str_to_sentence)))
+
+  # remove duplicated entries
+  table.financiadores <- table.financiadores[!duplicated(table.financiadores),]
+  
+  # select only outros auxílios
+  table.financiadores <- table.financiadores[table.financiadores$`Natureza do Financiador` == "Bolsa", ]
+  
+  colnames(table.financiadores) <-
+    c("Agência",
+      "Natureza",
+      "Início",
+      "Fim", 
+      "Estrangeira")
+  table.financiadores <- table.financiadores[order(table.financiadores$Início, table.financiadores$Fim, table.financiadores$Agência, decreasing = FALSE), ]
+  
+  source("Scripts/table-with-buttons.R", local = knitr::knit_global())
+  create_dt(table.financiadores, title = "Programa - Financiadores - Projetos de Pesquisa - Bolsas")
+} else {
+  cat('\n\n')
+  cat('\n\n')
+}
+
+source("Scripts/fonte-sucupira.R", local = knitr::knit_global())
+```
+
+<br>
+
+### **Trabalhos de conclusão de curso**
+
+```{r financiadores-sucupira-tcc, eval = has.sucupira.files}
+# projetos - membros
+sheet <- "TCC - Financiadores"
+source("Scripts/read-xlsx-sucupira.R", local = knitr::knit_global())
+
+# get years
+source("Scripts/years-sucupira.R", local = knitr::knit_global())
+names(sucupira.list) <- as.character(anos)
+
+periodos <- names(sucupira.list)
+financiadores.all <- do.call(rbind.data.frame, sucupira.list[periodos])
+financiadores.all <- unique(financiadores.all)
+
+if (dim(financiadores.all)[1] != 0) {
+  # dplyr::select data
+  table.financiadores <- dplyr::select(financiadores.all,
+                                      c("Nome do Financiador",
+                                        "Nome do Programa de Fomento",
+                                        "Data início da orientação",
+                                        "Data fim da orientação"))
+  table.financiadores <- table.financiadores[order(financiadores.all[, 1]), ]
+  # print tables
+  table.financiadores[, 1] <-
+    as.vector(unlist(lapply(table.financiadores[, 1], FUN = stringr::str_to_upper)))
+  table.financiadores[, 2] <-
+    as.vector(unlist(lapply(table.financiadores[, 2], FUN = stringr::str_to_sentence)))
+
+  # remove duplicated entries
+  table.financiadores <- table.financiadores[!duplicated(table.financiadores),]
+  
+  # remove empty rows
+  table.financiadores <- table.financiadores[!is.na(table.financiadores$`Nome do Financiador`),]
+  
+  colnames(table.financiadores) <-
+    c("Agência",
+      "Natureza",
+      "Início",
+      "Fim")
+  
+  table.financiadores <- table.financiadores[order(table.financiadores$Início, table.financiadores$Fim, table.financiadores$Agência, decreasing = FALSE), ]
+  
+  source("Scripts/table-with-buttons.R", local = knitr::knit_global())
+  create_dt(table.financiadores, title = "Financiadores - Trabalhos de Conclusão de Curso")
+} else {
+  cat('\n\n')
+  cat('\n\n')
+}
+
+source("Scripts/fonte-sucupira.R", local = knitr::knit_global())
+```
+
+<br>
+
+### **Detalhamento**
+
+```{r financiadores-ppg, eval = has.financiadores}
+financiadores.raw <-
+  readxl::read_excel("PPG/Financiadores.xlsx", sheet = "financiadores")
+
+financiadores.sub <-
+  financiadores.raw %>% dplyr::select("Ano",
+                               "Agência",
+                               "Edital",
+                               "Processo No.",
+                               "Título do projeto",
+                               "Proponente",
+                               "Programa",
+                               "País")
+fonte.sub <- financiadores.raw %>% dplyr::select("Fonte")
+
+financiadores <-
+  financiadores.sub[complete.cases(financiadores.sub), ]
+fonte <- fonte.sub[complete.cases(financiadores.sub), ]
+
+if (dim(financiadores)[1] != 0) {
+  Abrir <- matrix(NA, nrow = dim(financiadores)[1])
+  colnames(Abrir) <- "Abrir"
+  # add hyperlinks
+  for (i in 1:dim(fonte)[1])
+  {
+    if (!is.na(fonte[i, 1]))
+    {
+      Abrir[i] <-
+        paste0('<a href="',
+               fonte[i, 1],
+               '" target="_blank"',
+               '>',
+               # fontawesome icon
+               fontawesome::fa("up-right-from-square"),
+               '</a>')
+    }
+  }
+  financiadores <- cbind(financiadores, Abrir)
+  financiadores <-
+    financiadores[order(financiadores$Ano, decreasing = TRUE), ]
+}
+source("Scripts/table-with-buttons.R", local = knitr::knit_global())
+create_dt(financiadores, title = "Programa - Financiadores - Detalhamento")
+
+source("Scripts/fonte-agencias.R", local = knitr::knit_global())
+```
+
+<br>
+
+## **Infraestrutura** {#infraestrutura .tabset}
+
+<!--script for generating HORIZONTAL LINE-->
+<hr style="height:2px;border-width:0;color:black;background-color:black">
+
+```{r, eval = !has.infraestrutura}
+cat('<br>')
+```
+
+```{r infraestrutura, eval = has.infraestrutura}
+# initialize all sheets
+abas <- readxl::excel_sheets("PPG/Infraestrutura.xlsx")
+
+# display each sheet in a tab
+for (j in 1:length(abas)) {
+  cat('\n\n<!-- -->\n\n')
+  cat(paste0('### **', abas[j], '**'))
+  cat('\n\n<!-- -->\n\n')
+  infraestrutura.raw <-
+    readxl::read_excel("PPG/Infraestrutura.xlsx",
+                       sheet = abas[j],
+                       col_types = c("text"))
+  
+  # print table
+  source("Scripts/table-with-buttons.R", local = knitr::knit_global())
+  cat(knitr::knit_print(create_dt(infraestrutura.raw, title = paste0("Programa - Infraestrutura - ", abas[j]))))
+
+  # print end of tab rows
+  cat('\n\n')
+  cat('**Fontes**: **PPG**')
+  cat('<br><a style="float:right" href="#top"><b>Início &nbsp;</b>', fontawesome::fa("circle-arrow-up"), '</a><br>')
+}
+```
+
+<br>
+
+## **Laboratórios de pesquisa** {#laboratorios-pesquisa .tabset}
+
+<!--script for generating HORIZONTAL LINE-->
+<hr style="height:2px;border-width:0;color:black;background-color:black">
+
+```{r, eval = !has.laboratorios}
+cat('<br>')
+```
+
+```{r laboratorios-equipamentos, eval = has.laboratorios}
+# initialize all sheets
+abas <- readxl::excel_sheets("PPG/Laboratórios.xlsx")
+abas <- abas[order(abas, decreasing = FALSE)]
+
+# create a sumary table of all labs (each sheet is a laboratory)
+all_labs <- data.frame(
+  Laboratório = character(),
+  Equipamentos = character(),
+  stringsAsFactors = FALSE
+)
+
+for (j in 1:length(abas)) {
+  temp <- readxl::read_excel("PPG/Laboratórios.xlsx",
+                             sheet = abas[j],
+                             col_types = c("text"))
+  # quantidade de equipamentos é a soma da coluna 2
+  num_equip <- sum(as.numeric(unlist(temp[2:nrow(temp), 2])), na.rm = TRUE)
+  all_labs <- rbind(all_labs,
+                    data.frame(
+                      Laboratório = name <- names(temp[1]),
+                      Equipamentos = as.character(num_equip)
+                    ))
+}
+
+# as dataframe
+all_labs$Equipamentos <- as.character(all_labs$Equipamentos)
+
+# print summary table
+cat("### **Equipamentos**", "\n", sep = "")
+source("Scripts/table-with-buttons.R", local = knitr::knit_global())
+create_dt(all_labs, title = "Programa - Laboratórios - Resumo")
+cat('\n\n')
+cat('**Fontes**: **PPG**')
+cat('\n\n')
+
+# display each sheet in a tab
+for (j in 1:length(abas)) {
+  cat('\n\n<!-- -->\n\n')
+  cat("### **", as.character(j), "**", "\n", sep = "")
+  cat('\n\n<!-- -->\n\n')
+  laboratorios.raw <-
+    readxl::read_excel(
+      "PPG/Laboratórios.xlsx",
+      sheet = abas[j],
+      col_types = c("text")
+    )
+  name <- names(laboratorios.raw[1])
+  names(laboratorios.raw) <- laboratorios.raw[1,]
+  lab.data <- laboratorios.raw[-1,]
+  
+  # print table
+  cat(paste0("**", unlist(name), "**"))
+  source("Scripts/table-with-buttons.R", local = knitr::knit_global())
+  cat(knitr::knit_print(create_dt(lab.data, title = paste0("Programa - Laboratórios - ", name))))
+  # print end of tab rows
+  cat('<br><a style="float:right" href="#top"><b>Início &nbsp;</b>', fontawesome::fa("circle-arrow-up"), '</a><br>')
+}
+```
+
+<br>
+
+## **Cursos** {#cursos .tabset}
+
+<!--script for generating HORIZONTAL LINE-->
+<hr style="height:2px;border-width:0;color:black;background-color:black">
+
+### **Níveis**
+
+```{r cursos-niveis, eval = has.dados.cadastrais}
+# read separate sheets
+cursos.raw <-
+  readxl::read_excel("PPG/Dados Cadastrais.xlsx",
+                     sheet = "Cursos",
+                     col_types = c("text"))
+
+cursos <- dplyr::select(cursos.raw, c("Código", "Curso", "Nível"))
+
+# print tables
+source("Scripts/table-with-buttons.R", local = knitr::knit_global())
+create_dt(cursos, title = "Programa - Cursos - Níveis")
+
+source("Scripts/fonte-sucupira.R", local = knitr::knit_global())
+```
+
+<br>
+
+### **Créditos**
+
+```{r creditos, eval = has.dados.cadastrais}
+# read separate sheets
+creditos.raw <-
+  readxl::read_excel("PPG/Dados Cadastrais.xlsx",
+                     sheet = "Créditos",
+                     col_types = c("text"))
+
+# print tables
+source("Scripts/table-with-buttons.R", local = knitr::knit_global())
+create_dt(creditos.raw, title = "Programa - Cursos - Créditos")
+
+source("Scripts/fonte-sucupira.R", local = knitr::knit_global())
+```
+
+<br>
+
+### **Calculadora de créditos (D)** {#calculadora-creditos-d .tabset}
+
+```{r calculadora-creditos, eval = has.dados.cadastrais}
+# Read the Excel file
+dados.do.programa.raw <- readxl::read_excel("PPG/Dados Cadastrais.xlsx", sheet = "Créditos", col_types = "text")
+
+# Rename the columns
+colnames(dados.do.programa.raw) <- seq_len(ncol(dados.do.programa.raw))
+```
+
+<center>
+  **TOTAL REQUERIDO: `r ifelse(has.dados.cadastrais, dados.do.programa.raw[1,3], "")` CR**
+  <br>
+  Créditos OBRIGATÓRIOS marcados: <strong id=msgOBRDSC></strong>
+  <br>
+  Créditos ELETIVOS marcados: <strong id=msgELEDSC></strong>
+</center>
+
+#### **Obrigatórios**
+
+<!--script for generating CALCULATOR FORM-->
+```{js OBRDSC}
+function chkcontrol3(j) {
+var sumOBRDSC=0;
+for(var i=0; i < document.formOBRDSC.ckb.length; i++){
+  if(document.formOBRDSC.ckb[i].checked){
+    sumOBRDSC = sumOBRDSC + parseInt(document.formOBRDSC.ckb[i].value);
+    }
+  document.getElementById("msgOBRDSC").innerHTML= sumOBRDSC + " CR";
+  }
+}
+```
+
+```{r calculadora-doutorado-obrigatorias, eval = has.sucupira.files}
+# disciplinas
+sheet <- "Disciplinas"
+source("Scripts/read-xlsx-sucupira.R", local = knitr::knit_global())
+
+source("Scripts/years-sucupira.R", local = knitr::knit_global())
+names(sucupira.list) <- as.character(anos)
+
+# most recent Sucupira year
+most.recent <-
+  as.character(ifelse(!is.null(sucupira.list[[format(Sys.Date(), "%Y")]]), format(Sys.Date(), "%Y"), max(as.numeric(
+    names(sucupira.list)
+  ))))
+
+# read separate sheets
+disciplinas.raw <- sucupira.list[[most.recent]]
+disciplinas.raw <-
+  disciplinas.raw[is.na(disciplinas.raw$`Data de fim`),]
+disciplinas.dsc <-
+  disciplinas.raw[which(`dim<-`(grepl('Doutorado', disciplinas.raw$`Nível do Curso`), dim(disciplinas.raw$`Nível do Curso`)), arr.ind = TRUE),]
+
+if (dim(disciplinas.dsc)[1] != 0) {
+  table.dsc <-
+    data.frame(
+      disciplinas.dsc$`Nome da Disciplina`,
+      disciplinas.dsc$`Indicadora de disciplina obrigatória`,
+      disciplinas.dsc$`Quantidade de créditos`,
+      disciplinas.dsc$`Carga Horária`
+    )
+  colnames(table.dsc) <- c("Disciplina", "Obrigatória", "CR", "CH")
+  
+  # filtra e exibe apenas as obrigatórias
+  table.dsc <- table.dsc[table.dsc[, 2] == "Sim",]
+  table.dsc <- table.dsc[complete.cases(table.dsc),]
+  table.dsc <- table.dsc[,-2]
+  
+  if(dim(table.dsc)[1] != 0){
+    cat('<form name=formOBRDSC method=post action=check.php>')
+    cat('<table class=\"table table-striped\">')
+    for (i in 1:dim(table.dsc)[1]) {
+      cat(
+        '<tr><td><input type=\"checkbox\" name=\"ckb\" value=\"',
+        table.dsc[i, 2],
+        '\" onclick=\"chkcontrol3(',
+        i - 1,
+        ')\">',
+        paste0(table.dsc[i, 1], ' (', table.dsc[i, 2], ' CR) (', table.dsc[i, 3]),
+        ' CH)',
+        '</input></td></tr>'
+      )
+    }
+    cat('</table></form>')
+  }
+}
+
+source("Scripts/fonte-sucupira.R", local = knitr::knit_global())
+```
+
+<br>
+
+#### **Eletivos**
+
+<!--script for generating CALCULATOR FORM-->
+```{js ELEDSC}
+function chkcontrol4(j) {
+var sumELEDSC=0;
+for(var i=0; i < document.formELEDSC.ckb.length; i++){
+  if(document.formELEDSC.ckb[i].checked){
+    sumELEDSC = sumELEDSC + parseInt(document.formELEDSC.ckb[i].value);
+    }
+  document.getElementById("msgELEDSC").innerHTML= sumELEDSC + " CR";
+  }
+}
+```
+
+```{r calculadora-doutorado-eletivas, eval = has.sucupira.files}
+# disciplinas
+sheet <- "Disciplinas"
+source("Scripts/read-xlsx-sucupira.R", local = knitr::knit_global())
+
+source("Scripts/years-sucupira.R", local = knitr::knit_global())
+names(sucupira.list) <- as.character(anos)
+
+# most recent Sucupira year
+most.recent <-
+  as.character(ifelse(!is.null(sucupira.list[[format(Sys.Date(), "%Y")]]), format(Sys.Date(), "%Y"), max(as.numeric(
+    names(sucupira.list)
+  ))))
+
+# read separate sheets
+disciplinas.raw <- sucupira.list[[most.recent]]
+disciplinas.raw <-
+  disciplinas.raw[is.na(disciplinas.raw$`Data de fim`),]
+disciplinas.dsc <-
+  disciplinas.raw[which(`dim<-`(grepl('Doutorado', disciplinas.raw$`Nível do Curso`), dim(disciplinas.raw$`Nível do Curso`)), arr.ind = TRUE),]
+
+if (dim(disciplinas.dsc)[1] != 0) {
+  table.dsc <-
+    data.frame(
+      disciplinas.dsc$`Nome da Disciplina`,
+      disciplinas.dsc$`Indicadora de disciplina obrigatória`,
+      disciplinas.dsc$`Quantidade de créditos`,
+      disciplinas.dsc$`Carga Horária`
+    )
+  colnames(table.dsc) <- c("Disciplina", "Eletiva", "CR", "CH")
+  
+  # filtra e exibe apenas as obrigatórias
+  table.dsc <- table.dsc[table.dsc[, 2] == "Não",]
+  table.dsc <- table.dsc[complete.cases(table.dsc),]
+  table.dsc <- table.dsc[,-2]
+  
+  if(dim(table.dsc)[1] != 0){
+    cat('<form name=formELEDSC method=post action=check.php>')
+    cat('<table class=\"table table-striped\">')
+    for (i in 1:dim(table.dsc)[1]) {
+      cat(
+        '<tr><td><input type=\"checkbox\" name=\"ckb\" value=\"',
+        table.dsc[i, 2],
+        '\" onclick=\"chkcontrol4(',
+        i - 1,
+        ')\">',
+        paste0(table.dsc[i, 1], ' (', table.dsc[i, 2], ' CR) (', table.dsc[i, 3]),
+        ' CH)',
+        '</input></td></tr>'
+      )
+    }
+    cat('</table></form>')
+  }
+}
+
+source("Scripts/fonte-sucupira.R", local = knitr::knit_global())
+```
+
+<br>
+
+### **Calculadora de créditos (M)** {#calculadora-creditos-m .tabset}
+
+<center>
+  **TOTAL REQUERIDO: `r ifelse(has.dados.cadastrais, dados.do.programa.raw[1,2], "")` CR**
+  <br>
+  Créditos OBRIGATÓRIOS marcados: <strong id=msgOBRMSC></strong>
+  <br>
+  Créditos ELETIVOS marcados: <strong id=msgELEMSC></strong>
+</center>
+
+#### **Obrigatórios**
+
+<!--script for generating CALCULATOR FORM-->
+```{js OBRMSC}
+function chkcontrol1(j) {
+var sumOBRMSC=0;
+for(var i=0; i < document.formOBRMSC.ckb.length; i++){
+  if(document.formOBRMSC.ckb[i].checked){
+    sumOBRMSC = sumOBRMSC + parseInt(document.formOBRMSC.ckb[i].value);
+    }
+  document.getElementById("msgOBRMSC").innerHTML= sumOBRMSC + " CR";
+  }
+}
+```
+
+```{r calculadora-mestrado-obrigatorias, eval = has.sucupira.files}
+# disciplinas
+sheet <- "Disciplinas"
+source("Scripts/read-xlsx-sucupira.R", local = knitr::knit_global())
+
+source("Scripts/years-sucupira.R", local = knitr::knit_global())
+names(sucupira.list) <- as.character(anos)
+
+# most recent Sucupira year
+most.recent <-
+  as.character(ifelse(!is.null(sucupira.list[[format(Sys.Date(), "%Y")]]), format(Sys.Date(), "%Y"), max(as.numeric(
+    names(sucupira.list)
+  ))))
+
+# read separate sheets
+disciplinas.raw <- sucupira.list[[most.recent]]
+disciplinas.raw <-
+  disciplinas.raw[is.na(disciplinas.raw$`Data de fim`),]
+disciplinas.msc <-
+  disciplinas.raw[which(`dim<-`(grepl('Mestrado', disciplinas.raw$`Nível do Curso`), dim(disciplinas.raw$`Nível do Curso`)), arr.ind = TRUE),]
+
+if (dim(disciplinas.msc)[1] != 0) {
+  table.msc <-
+    data.frame(
+      disciplinas.msc$`Nome da Disciplina`,
+      disciplinas.msc$`Indicadora de disciplina obrigatória`,
+      disciplinas.msc$`Quantidade de créditos`,
+      disciplinas.msc$`Carga Horária`
+    )
+  colnames(table.msc) <- c("Disciplina", "Obrigatória", "CR", "CH")
+  
+  # filtra e exibe apenas as obrigatórias
+  table.msc <- table.msc[table.msc[, 2] == "Sim",]
+  table.msc <- table.msc[complete.cases(table.msc),]
+  table.msc <- table.msc[,-2]
+  
+  if(dim(table.msc)[1] != 0){
+    cat('<form name=formOBRMSC method=post action=check.php>')
+    cat('<table class=\"table table-striped\">')
+    for (i in 1:dim(table.msc)[1]) {
+      cat(
+        '<tr><td><input type=\"checkbox\" name=\"ckb\" value=\"',
+        table.msc[i, 2],
+        '\" onclick=\"chkcontrol1(',
+        i - 1,
+        ')\">',
+        paste0(table.msc[i, 1], ' (', table.msc[i, 2], ' CR) (', table.msc[i, 3]),
+        ' CH)',
+        '</input></td></tr>'
+      )
+    }
+    cat('</table></form>')
+  }
+}
+
+source("Scripts/fonte-sucupira.R", local = knitr::knit_global())
+```
+
+<br>
+
+#### **Eletivos**
+
+<!--script for generating CALCULATOR FORM-->
+```{js ELEMSC}
+function chkcontrol2(j) {
+var sumELEMSC=0;
+for(var i=0; i < document.formELEMSC.ckb.length; i++){
+  if(document.formELEMSC.ckb[i].checked){
+    sumELEMSC = sumELEMSC + parseInt(document.formELEMSC.ckb[i].value);
+    }
+  document.getElementById("msgELEMSC").innerHTML= sumELEMSC + " CR";
+  }
+}
+```
+
+```{r calculadora-mestrado-eletivas, eval = has.sucupira.files}
+# disciplinas
+sheet <- "Disciplinas"
+source("Scripts/read-xlsx-sucupira.R", local = knitr::knit_global())
+
+source("Scripts/years-sucupira.R", local = knitr::knit_global())
+names(sucupira.list) <- as.character(anos)
+
+# most recent Sucupira year
+most.recent <-
+  as.character(ifelse(!is.null(sucupira.list[[format(Sys.Date(), "%Y")]]), format(Sys.Date(), "%Y"), max(as.numeric(
+    names(sucupira.list)
+  ))))
+
+# read separate sheets
+disciplinas.raw <- sucupira.list[[most.recent]]
+disciplinas.raw <-
+  disciplinas.raw[is.na(disciplinas.raw$`Data de fim`),]
+disciplinas.msc <-
+  disciplinas.raw[which(`dim<-`(grepl('Mestrado', disciplinas.raw$`Nível do Curso`), dim(disciplinas.raw$`Nível do Curso`)), arr.ind = TRUE),]
+
+if (dim(disciplinas.msc)[1] != 0) {
+  table.msc <-
+    data.frame(
+      disciplinas.msc$`Nome da Disciplina`,
+      disciplinas.msc$`Indicadora de disciplina obrigatória`,
+      disciplinas.msc$`Quantidade de créditos`,
+      disciplinas.msc$`Carga Horária`
+    )
+  colnames(table.msc) <- c("Disciplina", "Eletiva", "CR", "CH")
+  
+  # filtra e exibe apenas as obrigatórias
+  table.msc <- table.msc[table.msc[, 2] == "Não",]
+  table.msc <- table.msc[complete.cases(table.msc),]
+  table.msc <- table.msc[,-2]
+  
+  if(dim(table.msc)[1] != 0){
+    cat('<form name=formELEMSC method=post action=check.php>')
+    cat('<table class=\"table table-striped\">')
+    for (i in 1:dim(table.msc)[1]) {
+      cat(
+        '<tr><td><input type=\"checkbox\" name=\"ckb\" value=\"',
+        table.msc[i, 2],
+        '\" onclick=\"chkcontrol2(',
+        i - 1,
+        ')\">',
+        paste0(table.msc[i, 1], ' (', table.msc[i, 2], ' CR) (', table.msc[i, 3]),
+        ' CH)',
+        '</input></td></tr>'
+      )
+    }
+    cat('</table></form>')
+  }
+}
+
+source("Scripts/fonte-sucupira.R", local = knitr::knit_global())
+```
+
+<br>
+
+## **Estrutura curricular** {#estrutura-curricular .tabset}
+
+<!--script for generating HORIZONTAL LINE-->
+<hr style="height:2px;border-width:0;color:black;background-color:black">
+
+### **Disciplinas**
+
+```{r estrutura-academica-atual-tabela, eval = has.sucupira.files}
+# load custom function
+source("Scripts/get-initials.R", local = knitr::knit_global())
+
+# projetos
+sheet <- "Disciplinas"
+source("Scripts/read-xlsx-sucupira.R", local = knitr::knit_global())
+
+source("Scripts/years-sucupira.R", local = knitr::knit_global())
+names(sucupira.list) <- as.character(anos)
+
+# most recent Sucupira year
+most.recent <-
+  as.character(ifelse(
+    !is.null(sucupira.list[[format(Sys.Date(), "%Y")]]),
+    format(Sys.Date(), "%Y"),
+    max(as.numeric(names(sucupira.list)))
+  ))
+
+# read separate sheets
+disciplinas.raw <- sucupira.list[[most.recent]]
+disciplinas.raw <-
+  disciplinas.raw[is.na(disciplinas.raw$`Data de fim`), ]
+
+# select level
+course.level <- "Mestrado"
+disciplinas.msc <-
+  disciplinas.raw[stringr::str_detect(disciplinas.raw$`Nível do Curso`, course.level),]
+table.msc <-
+  data.frame(
+    disciplinas.msc$`Nome da Disciplina`,
+    disciplinas.msc$`Indicadora de disciplina obrigatória`,
+    disciplinas.msc$`Quantidade de créditos`,
+    disciplinas.msc$`Carga Horária`,
+    substr(as.Date(disciplinas.msc$`Data de início`, format = "%d/%m/%Y"), 1, 4)
+  )
+colnames(table.msc) <- c("Disciplina", "Obrigatória", "CR", "CH", "Início")
+
+# select level
+course.level <- "Doutorado"
+disciplinas.dsc <-
+  disciplinas.raw[stringr::str_detect(disciplinas.raw$`Nível do Curso`, course.level),]
+table.dsc <-
+  data.frame(
+    disciplinas.dsc$`Nome da Disciplina`,
+    disciplinas.dsc$`Indicadora de disciplina obrigatória`,
+    disciplinas.dsc$`Quantidade de créditos`,
+    disciplinas.dsc$`Carga Horária`,
+    substr(as.Date(disciplinas.dsc$`Data de início`, format = "%d/%m/%Y"), 1, 4)
+  )
+colnames(table.dsc) <- c("Disciplina", "Obrigatória", "CR", "CH", "Início")
+
+table <-
+  base::merge(table.msc,
+        table.dsc,
+        by = "Disciplina",
+        all.x = TRUE,
+        all.y = TRUE)
+colnames(table) <-
+  c(
+    "Disciplina",
+    "Obrigatória (MA)",
+    "CR",
+    "CH",
+    "Início",
+    "Obrigatória (DA)",
+    "CR",
+    "CH",
+    "Início"
+  )
+
+ids <- order(table$'Disciplina', decreasing = FALSE)
+table <- table[ids,]
+
+# print tables
+source("Scripts/table-with-buttons.R", local = knitr::knit_global())
+create_dt(table, title = "Programa - Disciplinas - Ativas")
+
+source("Scripts/fonte-sucupira.R", local = knitr::knit_global())
+```
+
+<br>
+
+### **Ementas**
+
+```{r ementas, eval = has.bibliografia}
+# Read separate sheets
+bibliografia.raw <- readxl::read_excel("PPG/Bibliografia.xlsx",
+                                       sheet = "Ementas",
+                                       col_types = c("text"))
+
+# Extract link to ementas
+link_ementas <- as.character(bibliografia.raw[, 3])
+
+# Sanitize the link
+sanitized_link <- utils::URLencode(link_ementas)
+
+# Embed the content into an iframe
+iframe_code <- paste0(
+  '<iframe src=\"',
+  sanitized_link,
+  '/preview\" style=\"width:100%; height:600px; border:0;\"></iframe>'
+)
+
+# Print the iframe code
+cat(iframe_code)
+
+cat('<br><a style="float:right" href="#top"><b>Início &nbsp;</b>', fontawesome::fa("circle-arrow-up"), '</a><br>')
+```
+
+<br>
+
+### **Bibliografia**
+
+```{r bibliografia, eval = has.bibliografia}
+# read separate sheets
+bibliografia.raw <-
+  readxl::read_excel("PPG/Bibliografia.xlsx",
+                     sheet = "Bibliografia",
+                     col_types = c("text"))
+
+# caps lock
+bibliografia.raw$Disciplina <- toupper(bibliografia.raw$Disciplina)
+
+bibliografia.raw <- bibliografia.raw[order(bibliografia.raw$'Disciplina', decreasing = FALSE), ]
+
+source("Scripts/table-with-buttons.R", local = knitr::knit_global())
+create_dt(bibliografia.raw, title = "Programa - Bibliografia")
+
+cat('<br>')
+```
+
+<br>
+
+### **Inativas**
+
+```{r estrutura-academica-inativa, eval = has.sucupira.files}
+# load custom function
+source("Scripts/get-initials.R", local = knitr::knit_global())
+
+# disciplinas
+sheet <- "Disciplinas"
+source("Scripts/read-xlsx-sucupira.R", local = knitr::knit_global())
+
+# get years
+source("Scripts/years-sucupira.R", local = knitr::knit_global())
+names(sucupira.list) <- as.character(anos)
+
+disciplinas.raw <- sucupira.raw
+disciplinas.raw <-
+  disciplinas.raw[!is.na(disciplinas.raw$`Data de fim`), ]
+
+disciplinas.msc <-
+  disciplinas.raw[which(`dim<-`(
+    grepl('Mestrado', disciplinas.raw$`Nível do Curso`),
+    dim(disciplinas.raw$`Nível do Curso`)
+  ), arr.ind = TRUE),]
+table.msc <-
+  cbind(
+    disciplinas.msc$`Nome da Disciplina`,
+    disciplinas.msc$`Indicadora de disciplina obrigatória`,
+    disciplinas.msc$`Quantidade de créditos`,
+    disciplinas.msc$`Carga Horária`,
+    substr(as.Date(disciplinas.msc$`Data de fim`, format = "%d/%m/%Y"), 1, 4)
+  )
+colnames(table.msc) <-
+  c("Disciplina", "Obrigatória", "CR", "CH", "Fim")
+
+disciplinas.dsc <-
+  disciplinas.raw[which(`dim<-`(
+    grepl('Doutorado', disciplinas.raw$`Nível do Curso`),
+    dim(disciplinas.raw$`Nível do Curso`)
+  ), arr.ind = TRUE),]
+table.dsc <-
+  cbind(
+    disciplinas.dsc$`Nome da Disciplina`,
+    disciplinas.dsc$`Indicadora de disciplina obrigatória`,
+    disciplinas.dsc$`Quantidade de créditos`,
+    disciplinas.dsc$`Carga Horária`,
+    substr(as.Date(disciplinas.dsc$`Data de fim`, format = "%d/%m/%Y"), 1, 4)
+  )
+colnames(table.dsc) <-
+  c("Disciplina", "Obrigatória", "CR", "CH", "Fim")
+
+table <-
+  base::merge(table.msc,
+        table.dsc,
+        by = "Disciplina",
+        all.x = TRUE,
+        all.y = TRUE)
+colnames(table) <-
+  c(
+    "Disciplina",
+    "Obrigatória (MA)",
+    "CR",
+    "CH",
+    "Fim",
+    "Obrigatória (DA)",
+    "CR",
+    "CH",
+    "Fim"
+  )
+
+# remove duplicated entries
+table <- table[!duplicated(table),]
+
+ids <- order(table$'Disciplina', decreasing = FALSE)
+table <- table[ids,]
+
+# print tables
+source("Scripts/table-with-buttons.R", local = knitr::knit_global())
+create_dt(table, title = "Programa - Disciplinas - Inativas")
+
+source("Scripts/fonte-sucupira.R", local = knitr::knit_global())
+```
+
+<br>
+
+## **Processo seletivo para ingresso** {#editais .tabset}
+
+<!--script for generating HORIZONTAL LINE-->
+<hr style="height:2px;border-width:0;color:black;background-color:black">
+
+```{r, eval = !has.calendarios}
+cat('<br>')
+```
+
+```{r editais, eval = has.calendarios}
+# initialize all sheets
+abas <- readxl::excel_sheets("PPG/Editais.xlsx")
+
+# display each sheet in a tab
+for (j in 1:length(abas)) {
+  cat('\n\n<!-- -->\n\n')
+  cat(paste0('### **', abas[j], '**'))
+  cat('\n\n<!-- -->\n\n')
+  editais.raw <-
+    readxl::read_excel("PPG/Editais.xlsx",
+                       sheet = abas[j],
+                       col_types = c("text"))
+  
+  # replace the link by a tag
+  Abrir <- matrix(NA, nrow = dim(editais.raw)[1])
+  colnames(Abrir) <- "Abrir"
+  # add hyperlinks
+  for (i in 1:dim(editais.raw)[1]) {
+    if (!is.na(editais.raw[i, 3])) {
+      Abrir[i] <-
+        paste0('<a href="',
+               editais.raw[i, 3],
+               '" target="_blank"',
+               '>',
+               # fontawesome icon
+               fontawesome::fa("up-right-from-square"),
+               '</a>')
+    }
+  }
+  editais <- cbind(editais.raw[, -3], Abrir)
+  
+  editais <- editais[order(editais[, 1], decreasing = TRUE),]
+  
+  # print table
+  source("Scripts/table-with-buttons.R", local = knitr::knit_global())
+  cat(knitr::knit_print(create_dt(editais, title = paste0("Programa - Editais - ", abas[j]))))
+
+  # print end of tab rows
+  cat('\n\n')
+  cat('**Fontes**: **PPG**')
+  cat('<br><a style="float:right" href="#top"><b>Início &nbsp;</b>', fontawesome::fa("circle-arrow-up"), '</a><br>')
+}
+```
+
+<br>
+
+## **Bolsas de estudo** {#bolsas-de-estudo .tabset}
+
+<!--script for generating HORIZONTAL LINE-->
+<hr style="height:2px;border-width:0;color:black;background-color:black">
+
+```{r, eval = !has.bolsas}
+cat('<br>')
+```
+
+```{r bolsas, eval = has.bolsas}
+# initialize all sheets
+abas <- readxl::excel_sheets("PPG/Bolsas.xlsx")
+
+# display each sheet in a tab
+for (j in 1:length(abas)) {
+  cat('\n\n<!-- -->\n\n')
+  cat(paste0('### **', abas[j], '**'))
+  cat('\n\n<!-- -->\n\n')
+  bolsas.raw <-
+    readxl::read_excel("PPG/Bolsas.xlsx",
+                       sheet = abas[j],
+                       col_types = c("text"))
+  
+  # replace the link by a tag
+  Abrir <- matrix(NA, nrow = dim(bolsas.raw)[1])
+  colnames(Abrir) <- "Abrir"
+  # add hyperlinks
+  for (i in 1:dim(bolsas.raw)[1]) {
+    if (!is.na(bolsas.raw[i, 3])) {
+      Abrir[i] <-
+        paste0('<a href="',
+               bolsas.raw[i, 3],
+               '" target="_blank"',
+               '>',
+               # fontawesome icon
+               fontawesome::fa("up-right-from-square"),
+               '</a>')
+    }
+  }
+  bolsas.raw <- cbind(bolsas.raw[, -3], Abrir)
+  
+  bolsas.raw <- bolsas.raw[order(bolsas.raw[, 1], decreasing = TRUE),]
+  
+  # print table
+  source("Scripts/table-with-buttons.R", local = knitr::knit_global())
+  cat(knitr::knit_print(create_dt(bolsas.raw, title = paste0("Programa - Bolsas de estudo - ", abas[j]))))
+
+  # print end of tab rows
+  cat('\n\n')
+  cat('<br><a style="float:right" href="#top"><b>Início &nbsp;</b>', fontawesome::fa("circle-arrow-up"), '</a><br>')
+}
+```
+
+<br>
+
+## **Calendários** {#calendarios .tabset}
+
+<!--script for generating HORIZONTAL LINE-->
+<hr style="height:2px;border-width:0;color:black;background-color:black">
+
+```{r, eval = !has.calendarios}
+cat('<br>')
+```
+
+```{r calendarios, eval = has.calendarios}
+# initialize all sheets
+abas <- readxl::excel_sheets("PPG/Calendários.xlsx")
+
+# display each sheet in a tab
+for (j in 1:length(abas)) {
+  cat('\n\n<!-- -->\n\n')
+  cat(paste0('### **', abas[j], '**'))
+  cat('\n\n<!-- -->\n\n')
+  calendarios.raw <-
+    readxl::read_excel("PPG/Calendários.xlsx",
+                       sheet = abas[j],
+                       col_types = c("text"))
+  
+  # replace the link by a tag
+  Abrir <- matrix(NA, nrow = dim(calendarios.raw)[1])
+  colnames(Abrir) <- "Abrir"
+  # add hyperlinks
+  for (i in 1:dim(calendarios.raw)[1]) {
+    if (!is.na(calendarios.raw[i, 3])) {
+      Abrir[i] <-
+        paste0('<a href="',
+               calendarios.raw[i, 3],
+               '" target="_blank"',
+               '>',
+               # fontawesome icon
+               fontawesome::fa("up-right-from-square"),
+               '</a>')
+    }
+  }
+  calendarios <- cbind(calendarios.raw[, -3], Abrir)
+  
+  calendarios <- calendarios[order(calendarios[, 1], decreasing = TRUE),]
+
+  # print table
+  source("Scripts/table-with-buttons.R", local = knitr::knit_global())
+  cat(knitr::knit_print(create_dt(calendarios, title = paste0("Programa - Calendários - ", abas[j]))))
+
+  # print end of tab rows
+  cat('\n\n')
+  cat('**Fontes**: **PPG**')
+  cat('<br><a style="float:right" href="#top"><b>Início &nbsp;</b>', fontawesome::fa("circle-arrow-up"), '</a><br>')
+}
+```
+
+<br>
+
+## **Turmas** {#turmas .tabset}
+
+<!--script for generating HORIZONTAL LINE-->
+<hr style="height:2px;border-width:0;color:black;background-color:black">
+
+```{r, eval = !has.sucupira.files}
+cat('<br>')
+```
+
+```{r turmas, eval = has.sucupira.files}
+# turmas
+sheet <- "Turmas"
+source("Scripts/read-xlsx-sucupira.R", local = knitr::knit_global())
+
+# get years
+source("Scripts/years-sucupira.R", local = knitr::knit_global())
+periodos <- as.character(anos)
+
+turmas <- dplyr::select(
+  sucupira.raw,
+  "Identificador da Turma",
+  "Período/Ano",
+  "Nome da Disciplina",
+  "Nível do curso",
+  "Nome do responsável",
+  "Categoria do responsável",
+  "Indicador de responsável principal"
+)
+
+turmas$`Nome do responsável` <- tools::toTitleCase(tolower(turmas$`Nome do responsável`))
+
+# unique ID de turma
+turmas.ID <- unique(turmas$`Identificador da Turma`)
+
+table.turmas <- data.frame(
+  "Ano" = rep(NA, length(turmas.ID)),
+  "Período" = rep(NA, length(turmas.ID)),
+  "Disciplina" = rep(NA, length(turmas.ID)),
+  "Nível" = rep(NA, length(turmas.ID)),
+  "Responsável" = rep(NA, length(turmas.ID)),
+  "Colaboradores" = rep(NA, length(turmas.ID)),
+  check.names = FALSE
+)
+
+# create table of unique turmas
+if(!sjmisc::is_empty(turmas.ID)){
+  for (i in 1:length(turmas.ID)) {
+    # get turma data
+    turma <- turmas[turmas$`Identificador da Turma` == turmas.ID[i], ]
+    # get turma ano e periodo
+    table.turmas$Ano[i] <- as.numeric(unlist(strsplit(unique(
+      turma$`Período/Ano`
+    ), "/"))[2])
+    table.turmas$Período[i] <- as.numeric(unlist(strsplit(unique(
+      turma$`Período/Ano`
+    ), "/"))[1])
+    # get turma disciplina
+    table.turmas$`Disciplina`[i] <- unique(turma$`Nome da Disciplina`)
+    # get turma nível
+    table.turmas$`Nível`[i] <- unique(turma$`Nível do curso`)
+    # get turma responsável if existent
+    responsaveis <- turma[turma$`Indicador de responsável principal` == "Sim",]
+    if (!sjmisc::is_empty(responsaveis)) {
+      for (j in 1:dim(responsaveis)[1]) {
+        try(if (responsaveis$`Categoria do responsável`[j] == "Discente") {
+          responsaveis$Responsável[j] <-
+            paste0("<b>", responsaveis$`Nome do responsável`[j], "¹", "</b>")
+        } else if (responsaveis$`Categoria do responsável`[j] == "Egresso") {
+          responsaveis$Responsável[j] <-
+            paste0("<b>", responsaveis$`Nome do responsável`[j], "²", "</b>")
+        } else if (responsaveis$`Categoria do responsável`[j] == "Docente") {
+          responsaveis$Responsável[j] <-
+            paste0("<b>", responsaveis$`Nome do responsável`[j], "³", "</b>")
+        } else {
+          responsaveis$Responsável[j] <-
+            responsaveis$`Nome do responsável`[j]
+        }, silent = TRUE)
+      }
+    }
+    # paste colaboradores
+    table.turmas$Responsável[i] <- paste0(
+      paste0(responsaveis$Responsável, collapse = ", "),
+      collapse = ", "
+    )
+    
+    # get turma colaboradores if existent
+    colaboradores <- turma[turma$`Indicador de responsável principal` == "Não", ]
+    if (!sjmisc::is_empty(colaboradores)) {
+      for (j in 1:dim(colaboradores)[1]) {
+        try(if (colaboradores$`Categoria do responsável`[j] == "Discente") {
+          colaboradores$Colaboradores[j] <-
+            paste0("<b>", colaboradores$`Nome do responsável`[j], "¹", "</b>")
+        } else if (colaboradores$`Categoria do responsável`[j] == "Egresso") {
+          colaboradores$Colaboradores[j] <-
+            paste0("<b>", colaboradores$`Nome do responsável`[j], "²", "</b>")
+        } else if (colaboradores$`Categoria do responsável`[j] == "Docente") {
+          colaboradores$Colaboradores[j] <-
+            paste0("<b>", colaboradores$`Nome do responsável`[j], "³", "</b>")
+        } else {
+          colaboradores$Colaboradores[j] <-
+            colaboradores$`Nome do responsável`[j]
+        }, silent = TRUE)
+      }
+      # paste colaboradores
+      table.turmas$`Colaboradores`[i] <- paste0(
+        paste0(colaboradores$Colaboradores, collapse = ", "),
+        collapse = ", "
+      )
+    }
+  }
+}
+# sort by Ano, Período, Disciplina, Nivel
+table.turmas <- table.turmas[order(
+  -table.turmas$Ano,
+  -table.turmas$Período,
+  table.turmas$Disciplina,
+  table.turmas$Nível
+), ]
+
+# print table
+source("Scripts/table-with-buttons.R", local = knitr::knit_global())
+create_dt(table.turmas, title = "Programa - Turmas")
+cat("**Autoria**: ¹Discente, ²Egresso, ³Docente")
+
+source("Scripts/fonte-sucupira.R", local = knitr::knit_global())
+```
+
+<br>
+
+## **Convênios institucionais** {#convenios .tabset}
+
+<!--script for generating HORIZONTAL LINE-->
+<hr style="height:2px;border-width:0;color:black;background-color:black">
+
+```{r, eval = !has.convenios}
+cat('<br>')
+```
+
+```{r programa-convenios, eval = has.convenios}
+# initialize all sheets
+abas <- readxl::excel_sheets("PPG/Convênios.xlsx")
+
+# display each sheet in a tab
+for (j in 1:length(abas)) {
+  cat('\n\n<!-- -->\n\n')
+  cat(paste0('### **', abas[j], '**'))
+  cat('\n\n<!-- -->\n\n')
+  convenios.raw <-
+    readxl::read_excel("PPG/Convênios.xlsx",
+                       sheet = abas[j],
+                       col_types = c("text"))
+  
+  # replace the link by a tag
+  Abrir <- matrix(NA, nrow = dim(convenios.raw)[1])
+  colnames(Abrir) <- "Abrir"
+  # add hyperlinks
+  for (i in 1:dim(convenios.raw)[1]) {
+    if (!is.na(convenios.raw[i, ncol(convenios.raw)])) {
+      Abrir[i] <-
+        paste0('<a href="',
+               convenios.raw[i, ncol(convenios.raw)],
+               '" target="_blank"',
+               '>',
+               # fontawesome icon
+               fontawesome::fa("up-right-from-square"),
+               '</a>')
+    }
+  }
+  convenios <- cbind(convenios.raw[, -ncol(convenios.raw)], Abrir)
+  
+  # order by 1st column
+  convenios <- convenios[order(convenios[, 1], decreasing = TRUE),]
+  
+  # print table
+  source("Scripts/table-with-buttons.R", local = knitr::knit_global())
+  cat(knitr::knit_print(create_dt(convenios, title = paste0("Programa - Convênios institucionais - ", abas[j]))))
+
+  # print end of tab rows
+  cat('\n\n')
+  cat('**Fontes**: **PPG**')
+  cat('<br><a style="float:right" href="#top"><b>Início &nbsp;</b>', fontawesome::fa("circle-arrow-up"), '</a><br>')
+}
+```
+
+<br>
+
+## **Cooperação interinstitucional** {#cooperacao .tabset}
+
+<!--script for generating HORIZONTAL LINE-->
+<hr style="height:2px;border-width:0;color:black;background-color:black">
+
+```{r, eval = !has.convenios}
+cat('<br>')
+```
+
+```{r programa-cooperacao, eval = has.cooperacoes}
+# initialize all sheets
+abas <- readxl::excel_sheets("PPG/Cooperações.xlsx")
+
+# display each sheet in a tab
+for (j in 1:length(abas)) {
+  cat('\n\n<!-- -->\n\n')
+  cat(paste0('### **', abas[j], '**'))
+  cat('\n\n<!-- -->\n\n')
+  cooperacoes.raw <-
+    readxl::read_excel("PPG/Cooperações.xlsx",
+                       sheet = abas[j],
+                       col_types = c("text"))
+  
+  # replace the link by a tag
+  Abrir <- matrix(NA, nrow = dim(cooperacoes.raw)[1])
+  colnames(Abrir) <- "Abrir"
+  # add hyperlinks
+  for (i in 1:dim(cooperacoes.raw)[1]) {
+    if (!is.na(cooperacoes.raw[i, ncol(cooperacoes.raw)])) {
+      Abrir[i] <-
+        paste0('<a href="',
+               cooperacoes.raw[i, ncol(cooperacoes.raw)],
+               '" target="_blank"',
+               '>',
+               # fontawesome icon
+               fontawesome::fa("up-right-from-square"),
+               '</a>')
+    }
+  }
+  cooperacoes <- cbind(cooperacoes.raw[, -ncol(cooperacoes.raw)], Abrir)
+  
+  # order by 1st column
+  cooperacoes <- cooperacoes[order(cooperacoes[, 1], decreasing = TRUE),]
+  
+  # print table
+  source("Scripts/table-with-buttons.R", local = knitr::knit_global())
+  cat(knitr::knit_print(
+    create_dt(cooperacoes, title = paste0("Programa - Cooperação interinstitucional - ", abas[j]))
+    ))
+
+  # print end of tab rows
+  cat('\n\n')
+  cat('**Fontes**: **PPG**')
+  cat('<br><a style="float:right" href="#top"><b>Início &nbsp;</b>', fontawesome::fa("circle-arrow-up"), '</a><br>')
+}
+```
+
+<br>
+
+## **Internacionalização** {#internacional .tabset}
+
+<!--script for generating HORIZONTAL LINE-->
+<hr style="height:2px;border-width:0;color:black;background-color:black">
+
+```{r, eval = !has.internacionalizacao}
+cat('<br>')
+```
+
+```{r internacionalizacao, eval = has.internacionalizacao}
+# read separate sheets
+internacional.raw <-
+  readxl::read_excel("PPG/Internacionalização.xlsx",
+                     sheet = "Internacionalização",
+                     col_types = c("text"))
+
+Abrir <- matrix(NA, nrow = dim(internacional.raw)[1])
+colnames(Abrir) <- "Abrir"
+# add hyperlinks
+for (i in 1:dim(internacional.raw)[1]) {
+  if (!is.na(internacional.raw[i, ncol(internacional.raw)])) {
+    Abrir[i] <-
+      paste0('<a href="',
+             internacional.raw[i, ncol(internacional.raw)],
+             '" target="_blank"',
+             '>',
+             # fontawesome icon
+             fontawesome::fa("up-right-from-square"),
+             '</a>')
+  }
+}
+internacional <- cbind(internacional.raw[,-ncol(internacional.raw)], Abrir)
+
+internacional <- internacional[order(internacional$`Publicação`, decreasing = TRUE),]
+
+# print tables
+source("Scripts/table-with-buttons.R", local = knitr::knit_global())
+create_dt(internacional, title = "Programa - Internacionalização")
+
+# print end of tab rows
+cat('\n\n')
+cat('**Fontes**: **PPG**')
+cat(
+  '<br><a style="float:right" href="#top"><b>Início &nbsp;</b>',
+  fontawesome::fa("circle-arrow-up"),
+  '</a><br>'
+)
+```
+
+<br>

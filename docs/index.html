@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>OBSERVATÓRIO</title>
+
+<script src="site_libs/header-attrs-2.30/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/flatly.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/highlightjs-9.12.0/textmate.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+<script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<script src="site_libs/plotly-binding-4.12.0/plotly.js"></script>
+<script src="site_libs/typedarray-0.1/typedarray.min.js"></script>
+<link href="site_libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet" />
+<script src="site_libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+<link href="site_libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet" />
+<script src="site_libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
+<link href="site_libs/font-awesome-6.5.2/css/all.min.css" rel="stylesheet" />
+<link href="site_libs/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet" />
+<link rel="shortcut icon" href="favicon_io/android-chrome-192x192.png" sizes="192x192" type="image/png">
+<link rel="shortcut icon" href="favicon_io/android-chrome-512x512.png" sizes="512x512" type="image/png">
+<link rel="apple-touch-icon" href="favicon_io/apple-touch-icon.png" type="image/png">
+<link rel="icon" href="favicon_io/favicon-16x16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="favicon_io/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="shortcut icon" href="favicon_io/favicon.ico" type="image/x-icon">
+<meta name="citation_doi" content="doi:10.5281/zenodo.8322622"/>
+<meta name="Doi" content="doi:10.5281/zenodo.8322622"/>
+<meta name="DC.Identifier" content="doi:10.5281/zenodo.8322622"/>
+<meta name="DC.DOI" content="doi:10.5281/zenodo.8322622"/>
+<meta name="DC.Identifier.DOI" content="doi:10.5281/zenodo.8322622"/>
+<meta name="DOIs" content="doi:10.5281/zenodo.8322622"/>
+<meta name="bepress_citation_doi" content="doi:10.5281/zenodo.8322622"/>
+<meta name="rft_id" content="doi:10.5281/zenodo.8322622"/></head>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+<link rel="stylesheet" href="CSS/index.css" type="text/css" />
+<link rel="stylesheet" href="CSS/main-color.css" type="text/css" />
+<link rel="stylesheet" href="CSS/narrow-margins.css" type="text/css" />
+<link rel="stylesheet" href="CSS/responsive.css" type="text/css" />
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html"></a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">
+    <span class="fa fa-home"></span>
+     
+    
+  </a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Programa
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="programa.html">-Programa-</a>
+    </li>
+    <li>
+      <a href="programa#area-avaliacao.html">Área de avaliação</a>
+    </li>
+    <li>
+      <a href="programa.html#area-concentracao">Área de concentração</a>
+    </li>
+    <li>
+      <a href="programa.html#linha-pesquisa">Linhas de pesquisa</a>
+    </li>
+    <li>
+      <a href="programa.html#projeto-pesquisa">Projetos de pesquisa</a>
+    </li>
+    <li>
+      <a href="programa.html#agendas-pesquisa">Agendas de pesquisa</a>
+    </li>
+    <li>
+      <a href="programa.html#financiadores">Financiadores</a>
+    </li>
+    <li>
+      <a href="programa.html#infraestrutura">Infraestrutura</a>
+    </li>
+    <li>
+      <a href="programa.html#laboratorios-pesquisa">Laboratórios de pesquisa</a>
+    </li>
+    <li>
+      <a href="programa.html#cursos">Cursos</a>
+    </li>
+    <li>
+      <a href="programa.html#estrutura-curricular">Estrutura curricular</a>
+    </li>
+    <li>
+      <a href="programa.html#editais">Processo seletivo para ingresso</a>
+    </li>
+    <li>
+      <a href="programa.html#bolsas">Bolsas de estudo</a>
+    </li>
+    <li>
+      <a href="programa.html#calendarios">Calendários</a>
+    </li>
+    <li>
+      <a href="programa.html#turmas">Turmas</a>
+    </li>
+    <li>
+      <a href="programa.html#convenios">Convênios institucionais</a>
+    </li>
+    <li>
+      <a href="programa.html#cooperacao">Cooperação entre instituições</a>
+    </li>
+    <li>
+      <a href="programa.html#internacional">Internacionalização</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Pessoas
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="pessoas.html">-Pessoas-</a>
+    </li>
+    <li>
+      <a href="pessoas.html#secretaria">Secretaria</a>
+    </li>
+    <li>
+      <a href="pessoas.html#coordenacao">Coordenação</a>
+    </li>
+    <li>
+      <a href="pessoas.html#docentes">Docentes</a>
+    </li>
+    <li>
+      <a href="pessoas.html#posdocs">Pós-doutorandos</a>
+    </li>
+    <li>
+      <a href="pessoas.html#discentes">Discentes</a>
+    </li>
+    <li>
+      <a href="pessoas.html#egressos">Egressos</a>
+    </li>
+    <li>
+      <a href="pessoas.html#encerrados">Encerrados</a>
+    </li>
+    <li>
+      <a href="pessoas.html#bacharelado">Bacharelado</a>
+    </li>
+    <li>
+      <a href="pessoas.html#grupos-pesquisa">Grupos de pesquisa</a>
+    </li>
+    <li>
+      <a href="pessoas.html#participantes-externos">Participantes externos</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Teses e dissertações
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="repositorio.html">-Teses e dissertações-</a>
+    </li>
+    <li>
+      <a href="repositorio.html#bancas-examinadoras">Bancas examinadoras</a>
+    </li>
+    <li>
+      <a href="repositorio.html#teses">Teses</a>
+    </li>
+    <li>
+      <a href="repositorio.html#dissertacões">Dissertações</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Bibliográfica
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="bibliografica.html">-Bibliográfica-</a>
+    </li>
+    <li>
+      <a href="bibliografica.html#jornal-revista">Artigo em jornal ou revista</a>
+    </li>
+    <li>
+      <a href="bibliografica.html#artigo-periodico">Artigo em periódico</a>
+    </li>
+    <li>
+      <a href="bibliografica.html#livro">Livro</a>
+    </li>
+    <li>
+      <a href="bibliografica.html#partitura">Partitura</a>
+    </li>
+    <li>
+      <a href="bibliografica.html#trabalho-em-anais">Trabalho em anais</a>
+    </li>
+    <li>
+      <a href="bibliografica.html#traducao">Tradução</a>
+    </li>
+    <li>
+      <a href="bibliografica.html#outro">Outro</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Técnica
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="tecnica.html">-Técnica-</a>
+    </li>
+    <li>
+      <a href="tecnica.html#apresentacao-trabalho">Apresentação de trabalho</a>
+    </li>
+    <li>
+      <a href="tecnica.html#cartas-mapas">Cartas, mapas ou similares</a>
+    </li>
+    <li>
+      <a href="tecnica.html#curso-curta-duracao">Curso de curta duração</a>
+    </li>
+    <li>
+      <a href="tecnica.html#aplicativo">Desenvolvimento de aplicativo</a>
+    </li>
+    <li>
+      <a href="tecnica.html#didatico-instrucional">Desenvolvimento de material didático e instrucional</a>
+    </li>
+    <li>
+      <a href="tecnica.html#produto">Desenvolvimento de produto</a>
+    </li>
+    <li>
+      <a href="tecnica.html#tecnica">Desenvolvimento de técnica</a>
+    </li>
+    <li>
+      <a href="tecnica.html#editoria">Editoria</a>
+    </li>
+    <li>
+      <a href="tecnica.html#manutencao-obra">Manutenção de obra artística</a>
+    </li>
+    <li>
+      <a href="tecnica.html#maquete">Maquete</a>
+    </li>
+    <li>
+      <a href="tecnica.html#organizacao-evento">Organização de evento</a>
+    </li>
+    <li>
+      <a href="tecnica.html#patente">Patente</a>
+    </li>
+    <li>
+      <a href="tecnica.html#radio-tv">Programa de rádio ou TV</a>
+    </li>
+    <li>
+      <a href="tecnica.html#relatorio-pesquisa">Relatório de pesquisa</a>
+    </li>
+    <li>
+      <a href="tecnica.html#servico-tecnico">Serviço técnico</a>
+    </li>
+    <li>
+      <a href="tecnica.html#outro">Outro</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Destaques
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="destaques.html">-Destaques-</a>
+    </li>
+    <li>
+      <a href="destaques.html#egressos-destaque">Egressos de destaque</a>
+    </li>
+    <li>
+      <a href="destaques.html#destaque-altmetric">Produção: Engajamento</a>
+    </li>
+    <li>
+      <a href="destaques.html#destaque-citescore">Produção: Citações</a>
+    </li>
+    <li>
+      <a href="destaques.html#destaque-sjr">Produção: Prestígio do periódico</a>
+    </li>
+    <li>
+      <a href="destaques.html#premios">Prêmios</a>
+    </li>
+    <li>
+      <a href="destaques.html#premio-capes">Prêmio CAPES de Tese</a>
+    </li>
+    <li>
+      <a href="destaques.html#representatividade">Representatividade</a>
+    </li>
+    <li>
+      <a href="destaques.html#divulgacao">Divulgação científica</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Impactos
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="impactos.html">-Impactos-</a>
+    </li>
+    <li>
+      <a href="impactos.html#impacto-educacional">Impacto educacional</a>
+    </li>
+    <li>
+      <a href="impactos.html#impacto-cientifico">Impacto científico</a>
+    </li>
+    <li>
+      <a href="impactos.html#impacto-tecnologico">Impacto tecnológico/econômico</a>
+    </li>
+    <li>
+      <a href="impactos.html#impacto-sociocultural">Impacto sociocultural</a>
+    </li>
+    <li>
+      <a href="impactos.html#acoes-pandemia">Ações durante a pandemia</a>
+    </li>
+  </ul>
+</li>
+<li>
+  <a href="downloads.html">Downloads</a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Autoavaliação
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="autoavaliacao-2025-2028.html">2025-2028</a>
+    </li>
+    <li>
+      <a href="autoavaliacao-2021-2024.html">2021-2024</a>
+    </li>
+    <li>
+      <a href="autoavaliacao-2017-2020.html">2017-2020</a>
+    </li>
+    <li>
+      <a href="autoavaliacao-2013-2016.html">2013-2016</a>
+    </li>
+    <li>
+      <a href="autoavaliacao-2010-2012.html">2010-2012</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Relatórios
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="autoavaliacao-2025-2028.pdf">
+        <span class="fa fa-file-pdf"></span>
+         
+        2025-2028
+      </a>
+    </li>
+    <li>
+      <a href="autoavaliacao-2021-2024.pdf">
+        <span class="fa fa-file-pdf"></span>
+         
+        2021-2024
+      </a>
+    </li>
+    <li>
+      <a href="autoavaliacao-2017-2020.pdf">
+        <span class="fa fa-file-pdf"></span>
+         
+        2017-2020
+      </a>
+    </li>
+    <li>
+      <a href="autoavaliacao-2013-2016.pdf">
+        <span class="fa fa-file-pdf"></span>
+         
+        2013-2016
+      </a>
+    </li>
+    <li>
+      <a href="autoavaliacao-2010-2012.pdf">
+        <span class="fa fa-file-pdf"></span>
+         
+        2010-2012
+      </a>
+    </li>
+  </ul>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-share-nodes"></span>
+     
+    
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="mailto:arthur_sf@icloud.com">
+        <span class="fa fa-envelope"></span>
+         
+        E-mail
+      </a>
+    </li>
+    <li>
+      <a href="https://hs.unisuam.edu.br/ppgsb-saude-biopsicossocial">
+        <span class="fa fa-globe"></span>
+         
+        Site
+      </a>
+    </li>
+    <li>
+      <a href="https://www.instagram.com/ppgsb_unisuam">
+        <span class="fa fa-instagram"></span>
+         
+        Instagram
+      </a>
+    </li>
+    <li>
+      <a>
+        <span class="fa fa-facebook"></span>
+         
+        Facebook
+      </a>
+    </li>
+    <li>
+      <a href="https://sucupira.capes.gov.br/observatorio/geral">
+        <span class="fa fa-binoculars"></span>
+         
+        Observatório CAPES
+      </a>
+    </li>
+  </ul>
+</li>
+<li>
+  <a href="https://github.com/FerreiraAS/observatorio">
+    <span class="fa fa-github"></span>
+     
+    
+  </a>
+</li>
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+<!--Script for adding a Google Translation bar-->
+
+<html lang="pt-BR">
+<div align="right" id="google_translate_element"></div>
+
+<script type="text/javascript">
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({pageLanguage: 'pt'}, 'google_translate_element');
+}
+</script>
+
+<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script> 
+
+</html>
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">OBSERVATÓRIO</h1>
+
+</div>
+
+
+<!--set up-->
+<!--load caches-->
+<p><br></p>
+<p><br></p>
+<center>
+<p><img src="PPG/Images/logo-programa.png" width="600px" height="auto" align="center"/></p>
+<p><br></p>
+<p style="font-size:1.5em">
+O <strong>Observatório</strong> é uma iniciativa que envolve o registro,
+o acompanhamento e a análise agregada e estruturada de dados para
+divulgação transparente de suas atividades, planejamentos, ações e
+impactos, tornando-os acessíveis à sociedade
+</p>
+</center>
+<p><br><br><img src="index_files/figure-html/sintese-coerencia-1.png" alt="" width="70%" style="display: block; margin: auto;" /></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a></p>
+<p><br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br><img src="index_files/figure-html/sintese-coerencia-2.png" alt="" width="70%" style="display: block; margin: auto;" /></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a></p>
+<p><br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br><img src="index_files/figure-html/sintese-coerencia-3.png" alt="" width="70%" style="display: block; margin: auto;" /></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a></p>
+<p><br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br></p>
+<br><br>
+<div align="center">
+<div id="htmlwidget-917825fa0700131cbad6" style="width:100%;height:50vmin;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-917825fa0700131cbad6">{"x":{"visdat":{"7c843f06d8ba":["function () ","plotlyVisDat"]},"cur_data":"7c843f06d8ba","attrs":{"7c843f06d8ba":{"x":{},"y":{},"color":{},"colors":["#8DD3C7","#FFFFB3","#BEBADA"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar"}},"layout":{"height":"50vmin","margin":{"b":60,"l":60,"t":60,"r":60},"title":{"text":"Projetos por Área de Concentração","x":0.5,"xanchor":"center","font":{"size":"100vw","color":"white"}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","titlefont":{"color":"white"},"tickfont":{"color":"white"},"tickvals":["2024","2025"],"range":[2024,2025]},"yaxis":{"domain":[0,1],"automargin":true,"title":"N","titlefont":{"color":"white"},"tickfont":{"color":"white"}},"legend":{"title":"Legenda","titlefont":{"color":"white"},"font":{"color":"white"},"bgcolor":"black","bordercolor":"white","borderwidth":1,"orientation":"h","xanchor":"center","x":0.5},"plot_bgcolor":"black","paper_bgcolor":"black","font":{"color":"white"},"showlegend":true,"barmode":"stack","hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"x":["2024","2025"],"y":[7,7],"type":"bar","name":"Saúde Biopsicosocial","marker":{"color":"rgba(255,255,179,1)","line":{"color":"rgba(255,255,179,1)"}},"textfont":{"color":"rgba(255,255,179,1)"},"error_y":{"color":"rgba(255,255,179,1)"},"error_x":{"color":"rgba(255,255,179,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<p><br></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a></p>
+<br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br>
+<div align="center">
+<div id="htmlwidget-5eccd369ae6418f7752c" style="width:100%;height:50vmin;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-5eccd369ae6418f7752c">{"x":{"visdat":{"7c845a7ebba9":["function () ","plotlyVisDat"]},"cur_data":"7c845a7ebba9","attrs":{"7c845a7ebba9":{"x":{},"y":{},"color":{},"colors":["#8DD3C7","#FFFFB3","#BEBADA"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar"}},"layout":{"height":"50vmin","margin":{"b":60,"l":60,"t":60,"r":60},"title":{"text":"Projetos por Linha de Pesquisa","x":0.5,"xanchor":"center","font":{"size":"100vw","color":"white"}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","titlefont":{"color":"white"},"tickfont":{"color":"white"},"tickvals":["2024","2025"],"range":[2024,2025]},"yaxis":{"domain":[0,1],"automargin":true,"title":"N","titlefont":{"color":"white"},"tickfont":{"color":"white"}},"legend":{"title":"Legenda","titlefont":{"color":"white"},"font":{"color":"white"},"bgcolor":"black","bordercolor":"white","borderwidth":1,"orientation":"h","xanchor":"center","x":0.5},"plot_bgcolor":"black","paper_bgcolor":"black","font":{"color":"white"},"showlegend":true,"barmode":"stack","hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"x":["2024","2025"],"y":[3,3],"type":"bar","name":"ABORDAGENS BIOPSICOSSOCIAIS NA PREVENÇÃO PRIMÁRIA DAS CONDIÇÕES DE SAÚDE  MAIS PREVALENTES NOS DIFERENTES CICLOS DA VIDA HUMANA","marker":{"color":"rgba(141,211,199,1)","line":{"color":"rgba(141,211,199,1)"}},"textfont":{"color":"rgba(141,211,199,1)"},"error_y":{"color":"rgba(141,211,199,1)"},"error_x":{"color":"rgba(141,211,199,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2024","2025"],"y":[4,4],"type":"bar","name":"INVESTIGAÇÃO E INTERVENÇÕES BIOPSICOSSOCIAIS VOLTADAS ÀS DOENÇAS CRÔNICAS","marker":{"color":"rgba(190,186,218,1)","line":{"color":"rgba(190,186,218,1)"}},"textfont":{"color":"rgba(190,186,218,1)"},"error_y":{"color":"rgba(190,186,218,1)"},"error_x":{"color":"rgba(190,186,218,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<p><br><br></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a></p>
+<br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br>
+<div align="center">
+<div id="htmlwidget-6f8cc95bee6c8e7ae412" style="width:100%;height:50vmin;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-6f8cc95bee6c8e7ae412">{"x":{"visdat":{"7c84365282a9":["function () ","plotlyVisDat"]},"cur_data":"7c84365282a9","attrs":{"7c84365282a9":{"x":{},"y":{},"color":{},"colors":["#8DD3C7","#FFFFB3","#BEBADA"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar"}},"layout":{"height":"50vmin","margin":{"b":60,"l":60,"t":60,"r":60},"title":{"text":"Projetos por Situação","x":0.5,"xanchor":"center","font":{"size":"100vw","color":"white"}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","titlefont":{"color":"white"},"tickfont":{"color":"white"},"tickvals":["2024","2025"],"range":[2024,2025]},"yaxis":{"domain":[0,1],"automargin":true,"title":"N","titlefont":{"color":"white"},"tickfont":{"color":"white"}},"legend":{"title":"Legenda","titlefont":{"color":"white"},"font":{"color":"white"},"bgcolor":"black","bordercolor":"white","borderwidth":1,"orientation":"h","xanchor":"center","x":0.5},"plot_bgcolor":"black","paper_bgcolor":"black","font":{"color":"white"},"showlegend":true,"barmode":"stack","hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"x":["2024","2025"],"y":[7,7],"type":"bar","name":"EM ANDAMENTO","marker":{"color":"rgba(255,255,179,1)","line":{"color":"rgba(255,255,179,1)"}},"textfont":{"color":"rgba(255,255,179,1)"},"error_y":{"color":"rgba(255,255,179,1)"},"error_x":{"color":"rgba(255,255,179,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<p><br><br></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a></p>
+<br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br>
+<div align="center">
+<div id="htmlwidget-22e50797a2bccc06555b" style="width:100%;height:50vmin;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-22e50797a2bccc06555b">{"x":{"visdat":{"7c846300411b":["function () ","plotlyVisDat"]},"cur_data":"7c846300411b","attrs":{"7c846300411b":{"x":{},"y":{},"color":{},"colors":["#8DD3C7","#FFFFB3","#BEBADA"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar"}},"layout":{"height":"50vmin","margin":{"b":60,"l":60,"t":60,"r":60},"title":{"text":"Projetos por Natureza","x":0.5,"xanchor":"center","font":{"size":"100vw","color":"white"}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","titlefont":{"color":"white"},"tickfont":{"color":"white"},"tickvals":["2024","2025"],"range":[2024,2025]},"yaxis":{"domain":[0,1],"automargin":true,"title":"N","titlefont":{"color":"white"},"tickfont":{"color":"white"}},"legend":{"title":"Legenda","titlefont":{"color":"white"},"font":{"color":"white"},"bgcolor":"black","bordercolor":"white","borderwidth":1,"orientation":"h","xanchor":"center","x":0.5},"plot_bgcolor":"black","paper_bgcolor":"black","font":{"color":"white"},"showlegend":true,"barmode":"stack","hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"x":["2024","2025"],"y":[7,7],"type":"bar","name":"PESQUISA","marker":{"color":"rgba(255,255,179,1)","line":{"color":"rgba(255,255,179,1)"}},"textfont":{"color":"rgba(255,255,179,1)"},"error_y":{"color":"rgba(255,255,179,1)"},"error_x":{"color":"rgba(255,255,179,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<p><br><br></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a>, <a
+href="https://www.altmetric.com"><strong>Altmetric</strong></a>, <a
+href="https://www.dimensions.ai"><strong>Dimensions</strong></a>, <a
+href="https://www.scimagojr.com"><strong>SJR</strong></a>, <a
+href="https://www.scopus.com/sources"><strong>CiteScore</strong></a>, <a
+href="https://plu.mx"><strong>PlumX</strong></a>, <a
+href="https://sucupira.capes.gov.brpublic/consultas/coleta/veiculoPublicacaoQualis/listaConsultaGeralPeriodicos.jsf"><strong>Qualis</strong></a>,
+<a href="https://www.crossref.org"><strong>CrossRef</strong></a>, <a
+href="https://doaj.org"><strong>DOAJ</strong></a></p>
+<br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br>
+<div align="center">
+<div id="htmlwidget-f5ea3e713b7679003e00" style="width:100%;height:50vmin;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-f5ea3e713b7679003e00">{"x":{"visdat":{"7c8425b28664":["function () ","plotlyVisDat"]},"cur_data":"7c8425b28664","attrs":{"7c8425b28664":{"x":{},"y":{},"color":{},"colors":["#8DD3C7","#FFFFB3","#BEBADA"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar"}},"layout":{"height":"50vmin","margin":{"b":60,"l":60,"t":60,"r":60},"title":{"text":"Categoria dos Membros dos Projetos","x":0.5,"xanchor":"center","font":{"size":"100vw","color":"white"}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","titlefont":{"color":"white"},"tickfont":{"color":"white"},"tickvals":["2024","2025"],"range":[2024,2025]},"yaxis":{"domain":[0,1],"automargin":true,"title":"N","titlefont":{"color":"white"},"tickfont":{"color":"white"}},"legend":{"title":"Legenda","titlefont":{"color":"white"},"font":{"color":"white"},"bgcolor":"black","bordercolor":"white","borderwidth":1,"orientation":"h","xanchor":"center","x":0.5},"plot_bgcolor":"black","paper_bgcolor":"black","font":{"color":"white"},"showlegend":true,"barmode":"stack","hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"x":["2024","2025"],"y":[15,15],"type":"bar","name":"Docente","marker":{"color":"rgba(255,255,179,1)","line":{"color":"rgba(255,255,179,1)"}},"textfont":{"color":"rgba(255,255,179,1)"},"error_y":{"color":"rgba(255,255,179,1)"},"error_x":{"color":"rgba(255,255,179,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<p><br><br></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a>, <a
+href="https://www.altmetric.com"><strong>Altmetric</strong></a>, <a
+href="https://www.dimensions.ai"><strong>Dimensions</strong></a>, <a
+href="https://www.scimagojr.com"><strong>SJR</strong></a>, <a
+href="https://www.scopus.com/sources"><strong>CiteScore</strong></a>, <a
+href="https://plu.mx"><strong>PlumX</strong></a>, <a
+href="https://sucupira.capes.gov.brpublic/consultas/coleta/veiculoPublicacaoQualis/listaConsultaGeralPeriodicos.jsf"><strong>Qualis</strong></a>,
+<a href="https://www.crossref.org"><strong>CrossRef</strong></a>, <a
+href="https://doaj.org"><strong>DOAJ</strong></a></p>
+<p><br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br></p>
+<p><br><br><img src="index_files/figure-html/sintese-projetos-1.png" alt="" width="70%" style="display: block; margin: auto;" /></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a></p>
+<p><br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br></p>
+<br><br>
+<div align="center">
+<div id="htmlwidget-08dbbf2be9ec5a6ee078" style="width:100%;height:50vmin;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-08dbbf2be9ec5a6ee078">{"x":{"visdat":{"7c8458184305":["function () ","plotlyVisDat"]},"cur_data":"7c8458184305","attrs":{"7c8458184305":{"x":{},"y":{},"color":{},"colors":["#8DD3C7","#FFFFB3","#BEBADA"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar"}},"layout":{"height":"50vmin","margin":{"b":60,"l":60,"t":60,"r":60},"title":{"text":"Produção Total","x":0.5,"xanchor":"center","font":{"size":"100vw","color":"white"}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","titlefont":{"color":"white"},"tickfont":{"color":"white"},"tickvals":[2024],"range":[2024,2025]},"yaxis":{"domain":[0,1],"automargin":true,"title":"N","titlefont":{"color":"white"},"tickfont":{"color":"white"}},"legend":{"title":"Legenda","titlefont":{"color":"white"},"font":{"color":"white"},"bgcolor":"black","bordercolor":"white","borderwidth":1,"orientation":"h","xanchor":"center","x":0.5},"plot_bgcolor":"black","paper_bgcolor":"black","font":{"color":"white"},"showlegend":true,"barmode":"stack","hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"x":[2024],"y":[43],"type":"bar","name":"BIBLIOGRÁFICA","marker":{"color":"rgba(141,211,199,1)","line":{"color":"rgba(141,211,199,1)"}},"textfont":{"color":"rgba(141,211,199,1)"},"error_y":{"color":"rgba(141,211,199,1)"},"error_x":{"color":"rgba(141,211,199,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2024],"y":[9],"type":"bar","name":"TÉCNICA","marker":{"color":"rgba(190,186,218,1)","line":{"color":"rgba(190,186,218,1)"}},"textfont":{"color":"rgba(190,186,218,1)"},"error_y":{"color":"rgba(190,186,218,1)"},"error_x":{"color":"rgba(190,186,218,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<p><br><br></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a>, <a
+href="https://www.altmetric.com"><strong>Altmetric</strong></a>, <a
+href="https://www.dimensions.ai"><strong>Dimensions</strong></a>, <a
+href="https://www.scimagojr.com"><strong>SJR</strong></a>, <a
+href="https://www.scopus.com/sources"><strong>CiteScore</strong></a>, <a
+href="https://plu.mx"><strong>PlumX</strong></a>, <a
+href="https://sucupira.capes.gov.brpublic/consultas/coleta/veiculoPublicacaoQualis/listaConsultaGeralPeriodicos.jsf"><strong>Qualis</strong></a>,
+<a href="https://www.crossref.org"><strong>CrossRef</strong></a>, <a
+href="https://doaj.org"><strong>DOAJ</strong></a></p>
+<br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br>
+<div align="center">
+<div id="htmlwidget-fcf8796b61069e11910a" style="width:100%;height:50vmin;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-fcf8796b61069e11910a">{"x":{"visdat":{"7c8420d82a72":["function () ","plotlyVisDat"]},"cur_data":"7c8420d82a72","attrs":{"7c8420d82a72":{"x":{},"y":{},"color":{},"colors":["#8DD3C7","#FFFFB3","#BEBADA"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar"}},"layout":{"height":"50vmin","margin":{"b":60,"l":60,"t":60,"r":60},"title":{"text":"Produção Bibliográfica","x":0.5,"xanchor":"center","font":{"size":"100vw","color":"white"}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","titlefont":{"color":"white"},"tickfont":{"color":"white"},"tickvals":[2024],"range":[2024,2025]},"yaxis":{"domain":[0,1],"automargin":true,"title":"N","titlefont":{"color":"white"},"tickfont":{"color":"white"}},"legend":{"title":"Legenda","titlefont":{"color":"white"},"font":{"color":"white"},"bgcolor":"black","bordercolor":"white","borderwidth":1,"orientation":"h","xanchor":"center","x":0.5},"plot_bgcolor":"black","paper_bgcolor":"black","font":{"color":"white"},"showlegend":true,"barmode":"stack","hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"x":[2024],"y":[39],"type":"bar","name":"ARTIGO EM PERIÓDICO","marker":{"color":"rgba(141,211,199,1)","line":{"color":"rgba(141,211,199,1)"}},"textfont":{"color":"rgba(141,211,199,1)"},"error_y":{"color":"rgba(141,211,199,1)"},"error_x":{"color":"rgba(141,211,199,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2024],"y":[2],"type":"bar","name":"LIVRO","marker":{"color":"rgba(255,255,179,1)","line":{"color":"rgba(255,255,179,1)"}},"textfont":{"color":"rgba(255,255,179,1)"},"error_y":{"color":"rgba(255,255,179,1)"},"error_x":{"color":"rgba(255,255,179,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2024],"y":[2],"type":"bar","name":"TRABALHO EM ANAIS","marker":{"color":"rgba(190,186,218,1)","line":{"color":"rgba(190,186,218,1)"}},"textfont":{"color":"rgba(190,186,218,1)"},"error_y":{"color":"rgba(190,186,218,1)"},"error_x":{"color":"rgba(190,186,218,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<p><br><br></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a>, <a
+href="https://www.altmetric.com"><strong>Altmetric</strong></a>, <a
+href="https://www.dimensions.ai"><strong>Dimensions</strong></a>, <a
+href="https://www.scimagojr.com"><strong>SJR</strong></a>, <a
+href="https://www.scopus.com/sources"><strong>CiteScore</strong></a>, <a
+href="https://plu.mx"><strong>PlumX</strong></a>, <a
+href="https://sucupira.capes.gov.brpublic/consultas/coleta/veiculoPublicacaoQualis/listaConsultaGeralPeriodicos.jsf"><strong>Qualis</strong></a>,
+<a href="https://www.crossref.org"><strong>CrossRef</strong></a>, <a
+href="https://doaj.org"><strong>DOAJ</strong></a></p>
+<br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br>
+<div align="center">
+<div id="htmlwidget-ee7ee1343a9c5ae81895" style="width:100%;height:50vmin;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-ee7ee1343a9c5ae81895">{"x":{"visdat":{"7c844fcab336":["function () ","plotlyVisDat"]},"cur_data":"7c844fcab336","attrs":{"7c844fcab336":{"x":{},"y":{},"color":{},"colors":["#8DD3C7","#FFFFB3","#BEBADA","#FB8072","#80B1D3"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar"}},"layout":{"height":"50vmin","margin":{"b":60,"l":60,"t":60,"r":60},"title":{"text":"Produção Técnica","x":0.5,"xanchor":"center","font":{"size":"100vw","color":"white"}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","titlefont":{"color":"white"},"tickfont":{"color":"white"},"tickvals":[2024],"range":[2024,2025]},"yaxis":{"domain":[0,1],"automargin":true,"title":"N","titlefont":{"color":"white"},"tickfont":{"color":"white"}},"legend":{"title":"Legenda","titlefont":{"color":"white"},"font":{"color":"white"},"bgcolor":"black","bordercolor":"white","borderwidth":1,"orientation":"h","xanchor":"center","x":0.5},"plot_bgcolor":"black","paper_bgcolor":"black","font":{"color":"white"},"showlegend":true,"barmode":"stack","hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"x":[2024],"y":[2],"type":"bar","name":"APRESENTAÇÃO DE TRABALHO","marker":{"color":"rgba(141,211,199,1)","line":{"color":"rgba(141,211,199,1)"}},"textfont":{"color":"rgba(141,211,199,1)"},"error_y":{"color":"rgba(141,211,199,1)"},"error_x":{"color":"rgba(141,211,199,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2024],"y":[2],"type":"bar","name":"DESENVOLVIMENTO DE MATERIAL DIDÁTICO E INSTRUCIONAL","marker":{"color":"rgba(255,255,179,1)","line":{"color":"rgba(255,255,179,1)"}},"textfont":{"color":"rgba(255,255,179,1)"},"error_y":{"color":"rgba(255,255,179,1)"},"error_x":{"color":"rgba(255,255,179,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2024],"y":[1],"type":"bar","name":"PATENTE","marker":{"color":"rgba(190,186,218,1)","line":{"color":"rgba(190,186,218,1)"}},"textfont":{"color":"rgba(190,186,218,1)"},"error_y":{"color":"rgba(190,186,218,1)"},"error_x":{"color":"rgba(190,186,218,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2024],"y":[1],"type":"bar","name":"PROGRAMA DE RÁDIO OU TV","marker":{"color":"rgba(251,128,114,1)","line":{"color":"rgba(251,128,114,1)"}},"textfont":{"color":"rgba(251,128,114,1)"},"error_y":{"color":"rgba(251,128,114,1)"},"error_x":{"color":"rgba(251,128,114,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2024],"y":[3],"type":"bar","name":"SERVIÇOS TÉCNICOS","marker":{"color":"rgba(128,177,211,1)","line":{"color":"rgba(128,177,211,1)"}},"textfont":{"color":"rgba(128,177,211,1)"},"error_y":{"color":"rgba(128,177,211,1)"},"error_x":{"color":"rgba(128,177,211,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<p><br><br></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a>, <a
+href="https://www.altmetric.com"><strong>Altmetric</strong></a>, <a
+href="https://www.dimensions.ai"><strong>Dimensions</strong></a>, <a
+href="https://www.scimagojr.com"><strong>SJR</strong></a>, <a
+href="https://www.scopus.com/sources"><strong>CiteScore</strong></a>, <a
+href="https://plu.mx"><strong>PlumX</strong></a>, <a
+href="https://sucupira.capes.gov.brpublic/consultas/coleta/veiculoPublicacaoQualis/listaConsultaGeralPeriodicos.jsf"><strong>Qualis</strong></a>,
+<a href="https://www.crossref.org"><strong>CrossRef</strong></a>, <a
+href="https://doaj.org"><strong>DOAJ</strong></a></p>
+<p><br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br></p>
+<br><br>
+<div align="center">
+<div id="htmlwidget-cd292498098228871083" style="width:100%;height:50vmin;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-cd292498098228871083">{"x":{"visdat":{"7c843ae3489e":["function () ","plotlyVisDat"]},"cur_data":"7c843ae3489e","attrs":{"7c843ae3489e":{"x":{},"y":{},"color":{},"colors":["#DEEBF7","#9ECAE1","#3182BD"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar"}},"layout":{"height":"50vmin","margin":{"b":60,"l":60,"t":60,"r":60},"title":{"text":"Métricas da Produção (Qualis)","x":0.5,"xanchor":"center","font":{"size":"100vw","color":"white"}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","titlefont":{"color":"white"},"tickfont":{"color":"white"},"tickvals":[2024],"range":[2024,2025]},"yaxis":{"domain":[0,1],"automargin":true,"title":"N","titlefont":{"color":"white"},"tickfont":{"color":"white"}},"legend":{"title":"Legenda","titlefont":{"color":"white"},"font":{"color":"white"},"bgcolor":"black","bordercolor":"white","borderwidth":1,"orientation":"h","xanchor":"center","x":0.5},"plot_bgcolor":"black","paper_bgcolor":"black","font":{"color":"white"},"showlegend":true,"barmode":"stack","hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"x":[2024],"y":[39],"type":"bar","name":"Indefinida","marker":{"color":"rgba(158,202,225,1)","line":{"color":"rgba(158,202,225,1)"}},"textfont":{"color":"rgba(158,202,225,1)"},"error_y":{"color":"rgba(158,202,225,1)"},"error_x":{"color":"rgba(158,202,225,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<p><br><br></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a>, <a
+href="https://www.altmetric.com"><strong>Altmetric</strong></a>, <a
+href="https://www.dimensions.ai"><strong>Dimensions</strong></a>, <a
+href="https://www.scimagojr.com"><strong>SJR</strong></a>, <a
+href="https://www.scopus.com/sources"><strong>CiteScore</strong></a>, <a
+href="https://plu.mx"><strong>PlumX</strong></a>, <a
+href="https://sucupira.capes.gov.brpublic/consultas/coleta/veiculoPublicacaoQualis/listaConsultaGeralPeriodicos.jsf"><strong>Qualis</strong></a>,
+<a href="https://www.crossref.org"><strong>CrossRef</strong></a>, <a
+href="https://doaj.org"><strong>DOAJ</strong></a></p>
+<br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br>
+<div align="center">
+<div id="htmlwidget-ff9c5eafa64b188d7868" style="width:100%;height:50vmin;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-ff9c5eafa64b188d7868">{"x":{"visdat":{"7c841fb49b46":["function () ","plotlyVisDat"]},"cur_data":"7c841fb49b46","attrs":{"7c841fb49b46":{"x":{},"y":{},"color":"#8DD3C7","colors":"#8DD3C7","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"box"}},"layout":{"height":"50vmin","margin":{"b":60,"l":60,"t":60,"r":60},"title":{"text":"Métricas da Produção (SJR)","x":0.5,"xanchor":"center","font":{"size":"100vw","color":"white"}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","titlefont":{"color":"white"},"tickfont":{"color":"white"},"tickvals":["2024"],"range":[2024,2025]},"yaxis":{"domain":[0,1],"automargin":true,"title":"SciMAGO Journal Rank (SJR)","titlefont":{"color":"white"},"tickfont":{"color":"white"},"tickformat":".0d","type":"log"},"plot_bgcolor":"black","paper_bgcolor":"black","font":{"color":"white"},"showlegend":false,"hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"fillcolor":"rgba(141,211,199,0.5)","x":["2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024"],"y":[1.1879999999999999,0.33800000000000002,1.2330000000000001,0.80300000000000005,0.54600000000000004,0.52100000000000002,0.59499999999999997,0.13,0.53700000000000003,1.3149999999999999,0.64400000000000002,1.28,0.77500000000000002,0.54600000000000004,0.84999999999999998,1.1519999999999999,0.214,0.52100000000000002,0.58399999999999996,0.67400000000000004,0.67700000000000005,0.45000000000000001,0.80300000000000005,0.85099999999999998,1.1140000000000001,1.2729999999999999,0.67400000000000004,1.472,0.49299999999999999],"type":"box","name":"#8DD3C7","marker":{"color":"rgba(141,211,199,1)","line":{"color":"rgba(141,211,199,1)"}},"line":{"color":"rgba(141,211,199,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<p><br><br></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a>, <a
+href="https://www.altmetric.com"><strong>Altmetric</strong></a>, <a
+href="https://www.dimensions.ai"><strong>Dimensions</strong></a>, <a
+href="https://www.scimagojr.com"><strong>SJR</strong></a>, <a
+href="https://www.scopus.com/sources"><strong>CiteScore</strong></a>, <a
+href="https://plu.mx"><strong>PlumX</strong></a>, <a
+href="https://sucupira.capes.gov.brpublic/consultas/coleta/veiculoPublicacaoQualis/listaConsultaGeralPeriodicos.jsf"><strong>Qualis</strong></a>,
+<a href="https://www.crossref.org"><strong>CrossRef</strong></a>, <a
+href="https://doaj.org"><strong>DOAJ</strong></a></p>
+<br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br>
+<div align="center">
+<div id="htmlwidget-8780277d8b19f3f5aaf2" style="width:100%;height:50vmin;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-8780277d8b19f3f5aaf2">{"x":{"visdat":{"7c84a3e20ed":["function () ","plotlyVisDat"]},"cur_data":"7c84a3e20ed","attrs":{"7c84a3e20ed":{"x":{},"y":{},"color":"#8DD3C7","colors":"#8DD3C7","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"box"}},"layout":{"height":"50vmin","margin":{"b":60,"l":60,"t":60,"r":60},"title":{"text":"Métricas da Produção (CiteScore)","x":0.5,"xanchor":"center","font":{"size":"100vw","color":"white"}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","titlefont":{"color":"white"},"tickfont":{"color":"white"},"tickvals":["2024"],"range":[2024,2025]},"yaxis":{"domain":[0,1],"automargin":true,"title":"CiteScore","titlefont":{"color":"white"},"tickfont":{"color":"white"},"tickformat":".0d","type":"log"},"plot_bgcolor":"black","paper_bgcolor":"black","font":{"color":"white"},"showlegend":false,"hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"fillcolor":"rgba(141,211,199,0.5)","x":["2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024"],"y":[6.5,3.6000000000000001,7.2999999999999998,5.4000000000000004,2.1000000000000001,5.5,4.9000000000000004,0.40000000000000002,2.8999999999999999,6.4000000000000004,4.0999999999999996,9.5999999999999996,5.2999999999999998,2.1000000000000001,4,5.4000000000000004,2.5,5.5,3.7000000000000002,3,5,2.2000000000000002,5.4000000000000004,4.7999999999999998,6.7999999999999998,9,3,7.4000000000000004,2.7999999999999998],"type":"box","name":"#8DD3C7","marker":{"color":"rgba(141,211,199,1)","line":{"color":"rgba(141,211,199,1)"}},"line":{"color":"rgba(141,211,199,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<p><br><br></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a>, <a
+href="https://www.altmetric.com"><strong>Altmetric</strong></a>, <a
+href="https://www.dimensions.ai"><strong>Dimensions</strong></a>, <a
+href="https://www.scimagojr.com"><strong>SJR</strong></a>, <a
+href="https://www.scopus.com/sources"><strong>CiteScore</strong></a>, <a
+href="https://plu.mx"><strong>PlumX</strong></a>, <a
+href="https://sucupira.capes.gov.brpublic/consultas/coleta/veiculoPublicacaoQualis/listaConsultaGeralPeriodicos.jsf"><strong>Qualis</strong></a>,
+<a href="https://www.crossref.org"><strong>CrossRef</strong></a>, <a
+href="https://doaj.org"><strong>DOAJ</strong></a></p>
+<br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br>
+<div align="center">
+<div id="htmlwidget-35e86250f646d4d07000" style="width:100%;height:50vmin;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-35e86250f646d4d07000">{"x":{"visdat":{"7c8474e3acdb":["function () ","plotlyVisDat"]},"cur_data":"7c8474e3acdb","attrs":{"7c8474e3acdb":{"x":{},"y":{},"color":"#8DD3C7","colors":"#8DD3C7","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar"}},"layout":{"height":"50vmin","margin":{"b":60,"l":60,"t":60,"r":60},"title":{"text":"Top-10 Periódicos (SJR)","x":0.5,"xanchor":"center","font":{"size":"100vw","color":"white"}},"xaxis":{"domain":[0,1],"automargin":true,"title":"N","titlefont":{"color":"white"},"tickfont":{"color":"white"},"tickvals":[0,1,2,3,4,5,6,7,8,9,10]},"yaxis":{"domain":[0,1],"automargin":true,"title":"","titlefont":{"color":"white"},"tickfont":{"color":"white"},"autorange":"reversed","type":"category","categoryorder":"array","categoryarray":["(1664-2392)<br />FRONTIERS IN ENDOCRINOLOGY","(1523-0899) CLINICAL IMPLANT<br />DENTISTRY AND RELATED RESEARCH","(0955-2863) JOURNAL OF<br />NUTRITIONAL BIOCHEMISTRY","(1422-0067) INTERNATIONAL JOURNAL<br />OF MOLECULAR SCIENCES (ONLINE)","(0031-9023)<br />PHYSICAL THERAPY","(1064-8011) THE JOURNAL OF STRENGTH<br />AND CONDITIONING RESEARCH","(1758-5996) DIABETOLOGY<br />& METABOLIC SYNDROME","(2227-9059)<br />BIOMEDICINES","(0006-8993)<br />BRAIN RESEARCH","(2468-7812)<br />MUSCULOSKELETAL SCIENCE AND PRACTICE"]},"plot_bgcolor":"black","paper_bgcolor":"black","font":{"color":"white"},"showlegend":false,"hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"x":[1.472,1.3149999999999999,1.28,1.2729999999999999,1.2330000000000001,1.1879999999999999,1.1519999999999999,1.1140000000000001,0.85099999999999998,0.84999999999999998],"y":["(1664-2392)<br />FRONTIERS IN ENDOCRINOLOGY","(1523-0899) CLINICAL IMPLANT<br />DENTISTRY AND RELATED RESEARCH","(0955-2863) JOURNAL OF<br />NUTRITIONAL BIOCHEMISTRY","(1422-0067) INTERNATIONAL JOURNAL<br />OF MOLECULAR SCIENCES (ONLINE)","(0031-9023)<br />PHYSICAL THERAPY","(1064-8011) THE JOURNAL OF STRENGTH<br />AND CONDITIONING RESEARCH","(1758-5996) DIABETOLOGY<br />& METABOLIC SYNDROME","(2227-9059)<br />BIOMEDICINES","(0006-8993)<br />BRAIN RESEARCH","(2468-7812)<br />MUSCULOSKELETAL SCIENCE AND PRACTICE"],"type":"bar","orientation":"h","name":"#8DD3C7","marker":{"color":"rgba(141,211,199,1)","line":{"color":"rgba(141,211,199,1)"}},"textfont":{"color":"rgba(141,211,199,1)"},"error_y":{"color":"rgba(141,211,199,1)"},"error_x":{"color":"rgba(141,211,199,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<p><br><br></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a>, <a
+href="https://www.altmetric.com"><strong>Altmetric</strong></a>, <a
+href="https://www.dimensions.ai"><strong>Dimensions</strong></a>, <a
+href="https://www.scimagojr.com"><strong>SJR</strong></a>, <a
+href="https://www.scopus.com/sources"><strong>CiteScore</strong></a>, <a
+href="https://plu.mx"><strong>PlumX</strong></a>, <a
+href="https://sucupira.capes.gov.brpublic/consultas/coleta/veiculoPublicacaoQualis/listaConsultaGeralPeriodicos.jsf"><strong>Qualis</strong></a>,
+<a href="https://www.crossref.org"><strong>CrossRef</strong></a>, <a
+href="https://doaj.org"><strong>DOAJ</strong></a></p>
+<br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br>
+<div align="center">
+<div id="htmlwidget-d8b956cd630e6de8b251" style="width:100%;height:50vmin;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-d8b956cd630e6de8b251">{"x":{"visdat":{"7c84f6999d1":["function () ","plotlyVisDat"]},"cur_data":"7c84f6999d1","attrs":{"7c84f6999d1":{"x":{},"y":{},"color":"#8DD3C7","colors":"#8DD3C7","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar"}},"layout":{"height":"50vmin","margin":{"b":60,"l":60,"t":60,"r":60},"title":{"text":"Top-10 Periódicos (CiteScore)","x":0.5,"xanchor":"center","font":{"size":"100vw","color":"white"}},"xaxis":{"domain":[0,1],"automargin":true,"title":"N","titlefont":{"color":"white"},"tickfont":{"color":"white"},"tickvals":[0,1,2,3,4,5,6,7,8,9,10]},"yaxis":{"domain":[0,1],"automargin":true,"title":"","titlefont":{"color":"white"},"tickfont":{"color":"white"},"autorange":"reversed","type":"category","categoryorder":"array","categoryarray":["(0955-2863) JOURNAL OF<br />NUTRITIONAL BIOCHEMISTRY","(1422-0067) INTERNATIONAL JOURNAL<br />OF MOLECULAR SCIENCES (ONLINE)","(1664-2392)<br />FRONTIERS IN ENDOCRINOLOGY","(0031-9023)<br />PHYSICAL THERAPY","(2227-9059)<br />BIOMEDICINES","(1064-8011) THE JOURNAL OF STRENGTH<br />AND CONDITIONING RESEARCH","(1523-0899) CLINICAL IMPLANT<br />DENTISTRY AND RELATED RESEARCH","(2076-3417)<br />APPLIED SCIENCES","(1932-6203)<br />(1932-6203) PLOS ONE","(1758-5996) DIABETOLOGY<br />& METABOLIC SYNDROME"]},"plot_bgcolor":"black","paper_bgcolor":"black","font":{"color":"white"},"showlegend":false,"hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"x":[9.5999999999999996,9,7.4000000000000004,7.2999999999999998,6.7999999999999998,6.5,6.4000000000000004,5.5,5.4000000000000004,5.4000000000000004],"y":["(0955-2863) JOURNAL OF<br />NUTRITIONAL BIOCHEMISTRY","(1422-0067) INTERNATIONAL JOURNAL<br />OF MOLECULAR SCIENCES (ONLINE)","(1664-2392)<br />FRONTIERS IN ENDOCRINOLOGY","(0031-9023)<br />PHYSICAL THERAPY","(2227-9059)<br />BIOMEDICINES","(1064-8011) THE JOURNAL OF STRENGTH<br />AND CONDITIONING RESEARCH","(1523-0899) CLINICAL IMPLANT<br />DENTISTRY AND RELATED RESEARCH","(2076-3417)<br />APPLIED SCIENCES","(1932-6203)<br />(1932-6203) PLOS ONE","(1758-5996) DIABETOLOGY<br />& METABOLIC SYNDROME"],"type":"bar","orientation":"h","name":"#8DD3C7","marker":{"color":"rgba(141,211,199,1)","line":{"color":"rgba(141,211,199,1)"}},"textfont":{"color":"rgba(141,211,199,1)"},"error_y":{"color":"rgba(141,211,199,1)"},"error_x":{"color":"rgba(141,211,199,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<p><br><br></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a>, <a
+href="https://www.altmetric.com"><strong>Altmetric</strong></a>, <a
+href="https://www.dimensions.ai"><strong>Dimensions</strong></a>, <a
+href="https://www.scimagojr.com"><strong>SJR</strong></a>, <a
+href="https://www.scopus.com/sources"><strong>CiteScore</strong></a>, <a
+href="https://plu.mx"><strong>PlumX</strong></a>, <a
+href="https://sucupira.capes.gov.brpublic/consultas/coleta/veiculoPublicacaoQualis/listaConsultaGeralPeriodicos.jsf"><strong>Qualis</strong></a>,
+<a href="https://www.crossref.org"><strong>CrossRef</strong></a>, <a
+href="https://doaj.org"><strong>DOAJ</strong></a></p>
+<p><br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br></p>
+<p><br><br><img src="index_files/figure-html/sintese-artigos-1.png" alt="" width="70%" style="display: block; margin: auto;" /></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a>, <a
+href="https://www.altmetric.com"><strong>Altmetric</strong></a>, <a
+href="https://www.dimensions.ai"><strong>Dimensions</strong></a>, <a
+href="https://www.scimagojr.com"><strong>SJR</strong></a>, <a
+href="https://www.scopus.com/sources"><strong>CiteScore</strong></a>, <a
+href="https://plu.mx"><strong>PlumX</strong></a>, <a
+href="https://sucupira.capes.gov.brpublic/consultas/coleta/veiculoPublicacaoQualis/listaConsultaGeralPeriodicos.jsf"><strong>Qualis</strong></a>,
+<a href="https://www.crossref.org"><strong>CrossRef</strong></a>, <a
+href="https://doaj.org"><strong>DOAJ</strong></a></p>
+<p><br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br></p>
+<br><br>
+<div align="center">
+<div id="htmlwidget-c351c12d608a91d46afd" style="width:100%;height:50vmin;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-c351c12d608a91d46afd">{"x":{"visdat":{"7c847c3a54e0":["function () ","plotlyVisDat"]},"cur_data":"7c847c3a54e0","attrs":{"7c847c3a54e0":{"x":{},"y":{},"color":"#8DD3C7","colors":"#8DD3C7","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"box"}},"layout":{"height":"50vmin","margin":{"b":60,"l":60,"t":60,"r":60},"title":{"text":"Atenção e Visibilidade","x":0.5,"xanchor":"center","font":{"size":"100vw","color":"white"}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","titlefont":{"color":"white"},"tickfont":{"color":"white"},"tickvals":["2024"],"range":[2024,2025]},"yaxis":{"domain":[0,1],"automargin":true,"title":"Altmetric Attention Score","titlefont":{"color":"white"},"tickfont":{"color":"white"},"type":"log"},"plot_bgcolor":"black","paper_bgcolor":"black","font":{"color":"white"},"showlegend":false,"hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"fillcolor":"rgba(141,211,199,0.5)","x":["2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024"],"y":[63,5,1,27,5,3,1,8,1,1,1],"type":"box","name":"#8DD3C7","marker":{"color":"rgba(141,211,199,1)","line":{"color":"rgba(141,211,199,1)"}},"line":{"color":"rgba(141,211,199,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<p><br><br></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a>, <a
+href="https://www.altmetric.com"><strong>Altmetric</strong></a>, <a
+href="https://www.dimensions.ai"><strong>Dimensions</strong></a>, <a
+href="https://www.scimagojr.com"><strong>SJR</strong></a>, <a
+href="https://www.scopus.com/sources"><strong>CiteScore</strong></a>, <a
+href="https://plu.mx"><strong>PlumX</strong></a>, <a
+href="https://sucupira.capes.gov.brpublic/consultas/coleta/veiculoPublicacaoQualis/listaConsultaGeralPeriodicos.jsf"><strong>Qualis</strong></a>,
+<a href="https://www.crossref.org"><strong>CrossRef</strong></a>, <a
+href="https://doaj.org"><strong>DOAJ</strong></a></p>
+<br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br>
+<div align="center">
+<div id="htmlwidget-ea7bc8d67c964a8a8404" style="width:100%;height:50vmin;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-ea7bc8d67c964a8a8404">{"x":{"visdat":{"7c84599a7dd7":["function () ","plotlyVisDat"]},"cur_data":"7c84599a7dd7","attrs":{"7c84599a7dd7":{"x":{},"y":{},"color":{},"colors":["#8DD3C7","#FFFFB3","#BEBADA","#FB8072","#80B1D3","#FDB462","#B3DE69","#FCCDE5","#D9D9D9"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar"}},"layout":{"height":"50vmin","margin":{"b":60,"l":60,"t":60,"r":60},"title":{"text":"Altmetric Attention Score (breakdown)","x":0.5,"xanchor":"center","font":{"size":"100vw","color":"white"}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","titlefont":{"color":"white"},"tickfont":{"color":"white"},"tickvals":["2024"],"range":[2024,2025]},"yaxis":{"domain":[0,1],"automargin":true,"title":"N","titlefont":{"color":"white"},"tickfont":{"color":"white"},"type":"category","categoryorder":"array","categoryarray":["0","1","11","13","133","144","15","17","2","21","3","4","49","54","7","8","9","97"]},"legend":{"title":"Legenda","titlefont":{"color":"white"},"font":{"color":"white"},"bgcolor":"black","bordercolor":"white","borderwidth":1,"orientation":"h","xanchor":"center","x":0.5},"plot_bgcolor":"black","paper_bgcolor":"black","font":{"color":"white"},"showlegend":true,"barmode":"stack","hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"x":["2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024"],"y":["0","0","0","0","0","0","0","0","0","0","0"],"type":"bar","name":"Facebook","marker":{"color":"rgba(141,211,199,1)","line":{"color":"rgba(141,211,199,1)"}},"textfont":{"color":"rgba(141,211,199,1)"},"error_y":{"color":"rgba(141,211,199,1)"},"error_x":{"color":"rgba(141,211,199,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024"],"y":["0","0","0","0","0","0","0","1","0","0","0"],"type":"bar","name":"Blogs","marker":{"color":"rgba(206,234,189,1)","line":{"color":"rgba(206,234,189,1)"}},"textfont":{"color":"rgba(206,234,189,1)"},"error_y":{"color":"rgba(206,234,189,1)"},"error_x":{"color":"rgba(206,234,189,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024"],"y":["0","0","0","0","0","0","0","0","0","0","0"],"type":"bar","name":"Google+","marker":{"color":"rgba(251,250,182,1)","line":{"color":"rgba(251,250,182,1)"}},"textfont":{"color":"rgba(251,250,182,1)"},"error_y":{"color":"rgba(251,250,182,1)"},"error_x":{"color":"rgba(251,250,182,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024"],"y":["0","0","0","0","0","0","0","0","0","0","0"],"type":"bar","name":"Notícias","marker":{"color":"rgba(218,213,204,1)","line":{"color":"rgba(218,213,204,1)"}},"textfont":{"color":"rgba(218,213,204,1)"},"error_y":{"color":"rgba(218,213,204,1)"},"error_x":{"color":"rgba(218,213,204,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024"],"y":["0","0","0","0","0","0","0","0","0","0","0"],"type":"bar","name":"Reddit","marker":{"color":"rgba(202,179,204,1)","line":{"color":"rgba(202,179,204,1)"}},"textfont":{"color":"rgba(202,179,204,1)"},"error_y":{"color":"rgba(202,179,204,1)"},"error_x":{"color":"rgba(202,179,204,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024"],"y":["0","0","0","0","0","0","0","0","0","0","0"],"type":"bar","name":"Stack<br />Exchange","marker":{"color":"rgba(237,149,148,1)","line":{"color":"rgba(237,149,148,1)"}},"textfont":{"color":"rgba(237,149,148,1)"},"error_y":{"color":"rgba(237,149,148,1)"},"error_x":{"color":"rgba(237,149,148,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024"],"y":["97","7","1","49","9","0","1","1","0","1","1"],"type":"bar","name":"X","marker":{"color":"rgba(234,140,133,1)","line":{"color":"rgba(234,140,133,1)"}},"textfont":{"color":"rgba(234,140,133,1)"},"error_y":{"color":"rgba(234,140,133,1)"},"error_x":{"color":"rgba(234,140,133,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024"],"y":["1","0","0","0","0","0","0","0","0","0","0"],"type":"bar","name":"BlueSky","marker":{"color":"rgba(174,166,185,1)","line":{"color":"rgba(174,166,185,1)"}},"textfont":{"color":"rgba(174,166,185,1)"},"error_y":{"color":"rgba(174,166,185,1)"},"error_x":{"color":"rgba(174,166,185,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024"],"y":["0","0","0","0","0","1","0","0","0","0","0"],"type":"bar","name":"Wikipedia","marker":{"color":"rgba(174,178,182,1)","line":{"color":"rgba(174,178,182,1)"}},"textfont":{"color":"rgba(174,178,182,1)"},"error_y":{"color":"rgba(174,178,182,1)"},"error_x":{"color":"rgba(174,178,182,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024"],"y":["0","0","0","0","0","0","0","0","0","0","0"],"type":"bar","name":"Policies","marker":{"color":"rgba(235,179,122,1)","line":{"color":"rgba(235,179,122,1)"}},"textfont":{"color":"rgba(235,179,122,1)"},"error_y":{"color":"rgba(235,179,122,1)"},"error_x":{"color":"rgba(235,179,122,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024"],"y":["0","0","0","0","0","0","0","0","0","0","0"],"type":"bar","name":"Diretrizes","marker":{"color":"rgba(231,195,100,1)","line":{"color":"rgba(231,195,100,1)"}},"textfont":{"color":"rgba(231,195,100,1)"},"error_y":{"color":"rgba(231,195,100,1)"},"error_x":{"color":"rgba(231,195,100,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024"],"y":["0","0","0","0","0","0","0","0","0","0","0"],"type":"bar","name":"Patentes","marker":{"color":"rgba(191,217,104,1)","line":{"color":"rgba(191,217,104,1)"}},"textfont":{"color":"rgba(191,217,104,1)"},"error_y":{"color":"rgba(191,217,104,1)"},"error_x":{"color":"rgba(191,217,104,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024"],"y":["1","0","0","0","0","0","0","0","1","0","0"],"type":"bar","name":"YouTube<br />Vimeo","marker":{"color":"rgba(212,216,156,1)","line":{"color":"rgba(212,216,156,1)"}},"textfont":{"color":"rgba(212,216,156,1)"},"error_y":{"color":"rgba(212,216,156,1)"},"error_x":{"color":"rgba(212,216,156,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024"],"y":["0","0","0","0","0","0","0","0","0","0","0"],"type":"bar","name":"Podcasts","marker":{"color":"rgba(248,206,221,1)","line":{"color":"rgba(248,206,221,1)"}},"textfont":{"color":"rgba(248,206,221,1)"},"error_y":{"color":"rgba(248,206,221,1)"},"error_x":{"color":"rgba(248,206,221,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024"],"y":["133","7","2","54","11","1","1","2","3","1","1"],"type":"bar","name":"Posts","marker":{"color":"rgba(236,211,223,1)","line":{"color":"rgba(236,211,223,1)"}},"textfont":{"color":"rgba(236,211,223,1)"},"error_y":{"color":"rgba(236,211,223,1)"},"error_x":{"color":"rgba(236,211,223,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2024","2024","2024","2024","2024","2024","2024","2024","2024","2024","2024"],"y":["144","21","4","13","15","8","1","4","11","17","3"],"type":"bar","name":"Mendeley","marker":{"color":"rgba(217,217,217,1)","line":{"color":"rgba(217,217,217,1)"}},"textfont":{"color":"rgba(217,217,217,1)"},"error_y":{"color":"rgba(217,217,217,1)"},"error_x":{"color":"rgba(217,217,217,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<p><br><br></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a>, <a
+href="https://www.altmetric.com"><strong>Altmetric</strong></a>, <a
+href="https://www.dimensions.ai"><strong>Dimensions</strong></a>, <a
+href="https://www.scimagojr.com"><strong>SJR</strong></a>, <a
+href="https://www.scopus.com/sources"><strong>CiteScore</strong></a>, <a
+href="https://plu.mx"><strong>PlumX</strong></a>, <a
+href="https://sucupira.capes.gov.brpublic/consultas/coleta/veiculoPublicacaoQualis/listaConsultaGeralPeriodicos.jsf"><strong>Qualis</strong></a>,
+<a href="https://www.crossref.org"><strong>CrossRef</strong></a>, <a
+href="https://doaj.org"><strong>DOAJ</strong></a></p>
+<br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br>
+<div align="center">
+<div id="htmlwidget-163af0b1415c4f3a257b" style="width:100%;height:50vmin;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-163af0b1415c4f3a257b">{"x":{"visdat":{"7c842dbbdc36":["function () ","plotlyVisDat"]},"cur_data":"7c842dbbdc36","attrs":{"7c842dbbdc36":{"x":{},"y":{},"color":{},"colors":["#8DD3C7","#FFFFB3","#BEBADA"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar"}},"layout":{"height":"50vmin","margin":{"b":60,"l":60,"t":60,"r":60},"title":{"text":"Acesso","x":0.5,"xanchor":"center","font":{"size":"100vw","color":"white"}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","titlefont":{"color":"white"},"tickfont":{"color":"white"},"tickvals":[2024],"range":[2024,2025]},"yaxis":{"domain":[0,1],"automargin":true,"title":"%","titlefont":{"color":"white"},"tickfont":{"color":"white"}},"legend":{"title":"Legenda","titlefont":{"color":"white"},"font":{"color":"white"},"bgcolor":"black","bordercolor":"white","borderwidth":1,"orientation":"h","xanchor":"center","x":0.5},"plot_bgcolor":"black","paper_bgcolor":"black","font":{"color":"white"},"showlegend":true,"barmode":"stack","hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"x":[2024],"y":[22.727272727272723],"type":"bar","name":"Open access","marker":{"color":"rgba(141,211,199,1)","line":{"color":"rgba(141,211,199,1)"}},"textfont":{"color":"rgba(141,211,199,1)"},"error_y":{"color":"rgba(141,211,199,1)"},"error_x":{"color":"rgba(141,211,199,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2024],"y":[77.272727272727266],"type":"bar","name":"Paywall","marker":{"color":"rgba(190,186,218,1)","line":{"color":"rgba(190,186,218,1)"}},"textfont":{"color":"rgba(190,186,218,1)"},"error_y":{"color":"rgba(190,186,218,1)"},"error_x":{"color":"rgba(190,186,218,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<p><br><br></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a>, <a
+href="https://www.altmetric.com"><strong>Altmetric</strong></a>, <a
+href="https://www.dimensions.ai"><strong>Dimensions</strong></a>, <a
+href="https://www.scimagojr.com"><strong>SJR</strong></a>, <a
+href="https://www.scopus.com/sources"><strong>CiteScore</strong></a>, <a
+href="https://plu.mx"><strong>PlumX</strong></a>, <a
+href="https://sucupira.capes.gov.brpublic/consultas/coleta/veiculoPublicacaoQualis/listaConsultaGeralPeriodicos.jsf"><strong>Qualis</strong></a>,
+<a href="https://www.crossref.org"><strong>CrossRef</strong></a>, <a
+href="https://doaj.org"><strong>DOAJ</strong></a></p>
+<br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br>
+<div align="center">
+<div id="htmlwidget-b9ed95cf994c7e822f3d" style="width:100%;height:50vmin;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-b9ed95cf994c7e822f3d">{"x":{"visdat":{"7c8487674af":["function () ","plotlyVisDat"]},"cur_data":"7c8487674af","attrs":{"7c8487674af":{"x":{},"y":{},"color":"#8DD3C7","colors":"#8DD3C7","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar"}},"layout":{"height":"50vmin","margin":{"b":60,"l":60,"t":60,"r":60},"title":{"text":"Citações","x":0.5,"xanchor":"center","font":{"size":"100vw","color":"white"}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","titlefont":{"color":"white"},"tickfont":{"color":"white"},"tickvals":[2024],"range":[2024,2025]},"yaxis":{"domain":[0,1],"automargin":true,"title":"N","titlefont":{"color":"white"},"tickfont":{"color":"white"}},"plot_bgcolor":"black","paper_bgcolor":"black","font":{"color":"white"},"showlegend":false,"hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"x":[2024],"y":[22],"type":"bar","name":"#8DD3C7","marker":{"color":"rgba(141,211,199,1)","line":{"color":"rgba(141,211,199,1)"}},"textfont":{"color":"rgba(141,211,199,1)"},"error_y":{"color":"rgba(141,211,199,1)"},"error_x":{"color":"rgba(141,211,199,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<p><br><br></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a>, <a
+href="https://www.altmetric.com"><strong>Altmetric</strong></a>, <a
+href="https://www.dimensions.ai"><strong>Dimensions</strong></a>, <a
+href="https://www.scimagojr.com"><strong>SJR</strong></a>, <a
+href="https://www.scopus.com/sources"><strong>CiteScore</strong></a>, <a
+href="https://plu.mx"><strong>PlumX</strong></a>, <a
+href="https://sucupira.capes.gov.brpublic/consultas/coleta/veiculoPublicacaoQualis/listaConsultaGeralPeriodicos.jsf"><strong>Qualis</strong></a>,
+<a href="https://www.crossref.org"><strong>CrossRef</strong></a>, <a
+href="https://doaj.org"><strong>DOAJ</strong></a></p>
+<p><br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br></p>
+<p><br><br><img src="index_files/figure-html/sintese-visibilidade-1.png" alt="" width="70%" style="display: block; margin: auto;" /></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a>, <a
+href="https://www.altmetric.com"><strong>Altmetric</strong></a>, <a
+href="https://www.dimensions.ai"><strong>Dimensions</strong></a>, <a
+href="https://www.scimagojr.com"><strong>SJR</strong></a>, <a
+href="https://www.scopus.com/sources"><strong>CiteScore</strong></a>, <a
+href="https://plu.mx"><strong>PlumX</strong></a>, <a
+href="https://sucupira.capes.gov.brpublic/consultas/coleta/veiculoPublicacaoQualis/listaConsultaGeralPeriodicos.jsf"><strong>Qualis</strong></a>,
+<a href="https://www.crossref.org"><strong>CrossRef</strong></a>, <a
+href="https://doaj.org"><strong>DOAJ</strong></a></p>
+<p><br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br><br><br><img src="index_files/figure-html/sintese-visibilidade-2.png" alt="" width="70%" style="display: block; margin: auto;" /></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a>, <a
+href="https://www.altmetric.com"><strong>Altmetric</strong></a>, <a
+href="https://www.dimensions.ai"><strong>Dimensions</strong></a>, <a
+href="https://www.scimagojr.com"><strong>SJR</strong></a>, <a
+href="https://www.scopus.com/sources"><strong>CiteScore</strong></a>, <a
+href="https://plu.mx"><strong>PlumX</strong></a>, <a
+href="https://sucupira.capes.gov.brpublic/consultas/coleta/veiculoPublicacaoQualis/listaConsultaGeralPeriodicos.jsf"><strong>Qualis</strong></a>,
+<a href="https://www.crossref.org"><strong>CrossRef</strong></a>, <a
+href="https://doaj.org"><strong>DOAJ</strong></a></p>
+<p><br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br></p>
+<br><br>
+<div align="center">
+<div id="htmlwidget-77a581300bc1bc230002" style="width:100%;height:50vmin;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-77a581300bc1bc230002">{"x":{"visdat":{"7c848495534":["function () ","plotlyVisDat"]},"cur_data":"7c848495534","attrs":{"7c848495534":{"x":{},"y":{},"color":{},"colors":["#8DD3C7","#FFFFB3","#BEBADA"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar"}},"layout":{"height":"50vmin","margin":{"b":60,"l":60,"t":60,"r":60},"title":{"text":"Discentes por Nível","x":0.5,"xanchor":"center","font":{"size":"100vw","color":"white"}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","titlefont":{"color":"white"},"tickfont":{"color":"white"},"tickvals":[2024,2025],"range":[2024,2025]},"yaxis":{"domain":[0,1],"automargin":true,"title":"N","titlefont":{"color":"white"},"tickfont":{"color":"white"}},"legend":{"title":"Legenda","titlefont":{"color":"white"},"font":{"color":"white"},"bgcolor":"black","bordercolor":"white","borderwidth":1,"orientation":"h","xanchor":"center","x":0.5},"plot_bgcolor":"black","paper_bgcolor":"black","font":{"color":"white"},"showlegend":true,"barmode":"stack","hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"x":[2024,2025],"y":[13,39],"type":"bar","name":"Mestrado","marker":{"color":"rgba(141,211,199,1)","line":{"color":"rgba(141,211,199,1)"}},"textfont":{"color":"rgba(141,211,199,1)"},"error_y":{"color":"rgba(141,211,199,1)"},"error_x":{"color":"rgba(141,211,199,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2024,2025],"y":[0,0],"type":"bar","name":"Doutorado","marker":{"color":"rgba(190,186,218,1)","line":{"color":"rgba(190,186,218,1)"}},"textfont":{"color":"rgba(190,186,218,1)"},"error_y":{"color":"rgba(190,186,218,1)"},"error_x":{"color":"rgba(190,186,218,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<p><br><br></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a></p>
+<br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br>
+<div align="center">
+<div id="htmlwidget-a81aeaf06f53159d22bc" style="width:100%;height:50vmin;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-a81aeaf06f53159d22bc">{"x":{"visdat":{"7c84678cd2c":["function () ","plotlyVisDat"]},"cur_data":"7c84678cd2c","attrs":{"7c84678cd2c":{"x":{},"y":{},"color":{},"colors":["#8DD3C7","#FFFFB3","#BEBADA","#FB8072","#80B1D3","#FDB462"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar"}},"layout":{"height":"50vmin","margin":{"b":60,"l":60,"t":60,"r":60},"title":{"text":"Discentes por Situação","x":0.5,"xanchor":"center","font":{"size":"100vw","color":"white"}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","titlefont":{"color":"white"},"tickfont":{"color":"white"},"tickvals":[2024,2025],"range":[2024,2025]},"yaxis":{"domain":[0,1],"automargin":true,"title":"N","titlefont":{"color":"white"},"tickfont":{"color":"white"}},"legend":{"title":"Legenda","titlefont":{"color":"white"},"font":{"color":"white"},"bgcolor":"black","bordercolor":"white","borderwidth":1,"orientation":"h","xanchor":"center","x":0.5},"plot_bgcolor":"black","paper_bgcolor":"black","font":{"color":"white"},"showlegend":true,"barmode":"stack","hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"x":[2024,2025],"y":[13,39],"type":"bar","name":"Matriculado","marker":{"color":"rgba(141,211,199,1)","line":{"color":"rgba(141,211,199,1)"}},"textfont":{"color":"rgba(141,211,199,1)"},"error_y":{"color":"rgba(141,211,199,1)"},"error_x":{"color":"rgba(141,211,199,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2024,2025],"y":[0,0],"type":"bar","name":"Titulado","marker":{"color":"rgba(255,255,179,1)","line":{"color":"rgba(255,255,179,1)"}},"textfont":{"color":"rgba(255,255,179,1)"},"error_y":{"color":"rgba(255,255,179,1)"},"error_x":{"color":"rgba(255,255,179,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2024,2025],"y":[0,0],"type":"bar","name":"Desligado","marker":{"color":"rgba(190,186,218,1)","line":{"color":"rgba(190,186,218,1)"}},"textfont":{"color":"rgba(190,186,218,1)"},"error_y":{"color":"rgba(190,186,218,1)"},"error_x":{"color":"rgba(190,186,218,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2024,2025],"y":[0,0],"type":"bar","name":"Abandonou","marker":{"color":"rgba(251,128,114,1)","line":{"color":"rgba(251,128,114,1)"}},"textfont":{"color":"rgba(251,128,114,1)"},"error_y":{"color":"rgba(251,128,114,1)"},"error_x":{"color":"rgba(251,128,114,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2024,2025],"y":[0,0],"type":"bar","name":"Mudança com defesa","marker":{"color":"rgba(128,177,211,1)","line":{"color":"rgba(128,177,211,1)"}},"textfont":{"color":"rgba(128,177,211,1)"},"error_y":{"color":"rgba(128,177,211,1)"},"error_x":{"color":"rgba(128,177,211,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2024,2025],"y":[0,0],"type":"bar","name":"Mudança sem defesa","marker":{"color":"rgba(253,180,98,1)","line":{"color":"rgba(253,180,98,1)"}},"textfont":{"color":"rgba(253,180,98,1)"},"error_y":{"color":"rgba(253,180,98,1)"},"error_x":{"color":"rgba(253,180,98,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<p><br><br></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a></p>
+<br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br>
+<div align="center">
+<div id="htmlwidget-f00cc771e2a11629be18" style="width:100%;height:50vmin;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-f00cc771e2a11629be18">{"x":{"visdat":{"7c8464e60705":["function () ","plotlyVisDat"]},"cur_data":"7c8464e60705","attrs":{"7c8464e60705":{"x":{},"y":{},"color":{},"colors":["#8DD3C7","#FFFFB3","#BEBADA"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar"}},"layout":{"height":"50vmin","margin":{"b":60,"l":60,"t":60,"r":60},"title":{"text":"Egressos por Nível","x":0.5,"xanchor":"center","font":{"size":"100vw","color":"white"}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","titlefont":{"color":"white"},"tickfont":{"color":"white"},"tickvals":[],"range":[2024,2025]},"yaxis":{"domain":[0,1],"automargin":true,"title":"N","titlefont":{"color":"white"},"tickfont":{"color":"white"}},"legend":{"title":"Legenda","titlefont":{"color":"white"},"font":{"color":"white"},"bgcolor":"black","bordercolor":"white","borderwidth":1,"orientation":"h","xanchor":"center","x":0.5},"plot_bgcolor":"black","paper_bgcolor":"black","font":{"color":"white"},"showlegend":true,"barmode":"stack","hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"type":"bar","marker":{"color":"rgba(31,119,180,1)","line":{"color":"rgba(31,119,180,1)"}},"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<p><br><br></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a></p>
+<br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br>
+<div align="center">
+<div id="htmlwidget-8c880dbfdf2538db2fb4" style="width:100%;height:50vmin;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-8c880dbfdf2538db2fb4">{"x":{"visdat":{"7c8439d70d03":["function () ","plotlyVisDat"]},"cur_data":"7c8439d70d03","attrs":{"7c8439d70d03":{"x":{},"y":{},"color":{},"colors":["#8DD3C7","#FFFFB3","#BEBADA"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"box"}},"layout":{"height":"50vmin","margin":{"b":60,"l":60,"t":60,"r":60},"title":{"text":"Tempo de Curso por Nível","x":0.5,"xanchor":"center","font":{"size":"100vw","color":"white"}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","titlefont":{"color":"white"},"tickfont":{"color":"white"},"tickvals":[],"range":[2024,2025]},"yaxis":{"domain":[0,1],"automargin":true,"title":"Meses","titlefont":{"color":"white"},"tickfont":{"color":"white"}},"legend":{"title":"Legenda","titlefont":{"color":"white"},"font":{"color":"white"},"bgcolor":"black","bordercolor":"white","borderwidth":1,"orientation":"h","xanchor":"center","x":0.5},"plot_bgcolor":"black","paper_bgcolor":"black","font":{"color":"white"},"showlegend":true,"hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"fillcolor":"rgba(31,119,180,0.5)","type":"box","marker":{"color":"rgba(31,119,180,1)","line":{"color":"rgba(31,119,180,1)"}},"line":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<p><br><br></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a></p>
+<br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br>
+<div align="center">
+<div id="htmlwidget-47ef3214ac8986760fd6" style="width:100%;height:50vmin;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-47ef3214ac8986760fd6">{"x":{"visdat":{"7c8455975d9f":["function () ","plotlyVisDat"]},"cur_data":"7c8455975d9f","attrs":{"7c8455975d9f":{"x":{},"y":{},"color":{},"colors":["#8DD3C7","#FFFFB3","#BEBADA"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"box"}},"layout":{"height":"50vmin","margin":{"b":60,"l":60,"t":60,"r":60},"title":{"text":"Idade na Titulação por Nível","x":0.5,"xanchor":"center","font":{"size":"100vw","color":"white"}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","titlefont":{"color":"white"},"tickfont":{"color":"white"},"tickvals":[],"range":[2024,2025]},"yaxis":{"domain":[0,1],"automargin":true,"title":"Anos","titlefont":{"color":"white"},"tickfont":{"color":"white"}},"legend":{"title":"Legenda","titlefont":{"color":"white"},"font":{"color":"white"},"bgcolor":"black","bordercolor":"white","borderwidth":1,"orientation":"h","xanchor":"center","x":0.5},"plot_bgcolor":"black","paper_bgcolor":"black","font":{"color":"white"},"showlegend":true,"hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"fillcolor":"rgba(31,119,180,0.5)","type":"box","marker":{"color":"rgba(31,119,180,1)","line":{"color":"rgba(31,119,180,1)"}},"line":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<p><br></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a></p>
+<p><br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br></p>
+<p><br><br><img src="index_files/figure-html/sintese-pessoal-1.png" alt="" width="70%" style="display: block; margin: auto;" /></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a></p>
+<p><br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br></p>
+<br><br>
+<div align="center">
+<div id="htmlwidget-fcc330ac157e0dedd8b5" style="width:100%;height:50vmin;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-fcc330ac157e0dedd8b5">{"x":{"visdat":{"7c843fc6fff9":["function () ","plotlyVisDat"]},"cur_data":"7c843fc6fff9","attrs":{"7c843fc6fff9":{"x":{},"y":{},"mode":"lines+markers","color":{},"colors":["#8DD3C7","#FFFFB3","#BEBADA"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter"}},"layout":{"height":"50vmin","margin":{"b":60,"l":60,"t":60,"r":60},"title":{"text":"Proporção Mulheres/Homens entre os titulados","x":0.5,"xanchor":"center","font":{"size":"100vw","color":"white"}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","titlefont":{"color":"white"},"tickfont":{"color":"white"},"tickvals":[],"range":[2024,2025]},"yaxis":{"domain":[0,1],"automargin":true,"title":"Percentual","titlefont":{"color":"white"},"tickfont":{"color":"white"},"range":[0,100]},"legend":{"title":"Legenda","titlefont":{"color":"white"},"font":{"color":"white"},"bgcolor":"black","bordercolor":"white","borderwidth":1,"orientation":"h","xanchor":"center","x":0.5},"plot_bgcolor":"black","paper_bgcolor":"black","font":{"color":"white"},"showlegend":true,"hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":true},"data":[{"mode":"lines+markers","type":"scatter","marker":{"color":"rgba(31,119,180,1)","line":{"color":"rgba(31,119,180,1)"}},"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"line":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<p><br><br></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a></p>
+<br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br>
+<div align="center">
+<div id="htmlwidget-3abdcf7fe31ad195c5d7" style="width:100%;height:50vmin;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-3abdcf7fe31ad195c5d7">{"x":{"visdat":{"7c8421cf5525":["function () ","plotlyVisDat"]},"cur_data":"7c8421cf5525","attrs":{"7c8421cf5525":{"x":{},"y":{},"color":{},"colors":["#8DD3C7","#FFFFB3","#BEBADA"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar"}},"layout":{"height":"50vmin","margin":{"b":60,"l":60,"t":60,"r":60},"title":{"text":"Raça/Cor entre os titulados","x":0.5,"xanchor":"center","font":{"size":"100vw","color":"white"}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","titlefont":{"color":"white"},"tickfont":{"color":"white"},"tickvals":[],"range":[2024,2025]},"yaxis":{"domain":[0,1],"automargin":true,"title":"N","titlefont":{"color":"white"},"tickfont":{"color":"white"}},"legend":{"title":"Legenda","titlefont":{"color":"white"},"font":{"color":"white"},"bgcolor":"black","bordercolor":"white","borderwidth":1,"orientation":"h","xanchor":"center","x":0.5},"plot_bgcolor":"black","paper_bgcolor":"black","font":{"color":"white"},"showlegend":true,"barmode":"stack","hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":true},"data":[{"type":"bar","marker":{"color":"rgba(31,119,180,1)","line":{"color":"rgba(31,119,180,1)"}},"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<p><br><br></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a></p>
+<br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br>
+<div align="center">
+<div id="htmlwidget-41aa5a94189845725e4a" style="width:100%;height:50vmin;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-41aa5a94189845725e4a">{"x":{"visdat":{"7c8432df017a":["function () ","plotlyVisDat"]},"cur_data":"7c8432df017a","attrs":{"7c8432df017a":{"x":{},"y":{},"color":{},"colors":["#8DD3C7","#FFFFB3","#BEBADA"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar"}},"layout":{"height":"50vmin","margin":{"b":60,"l":60,"t":60,"r":60},"title":{"text":"Portadores de Deficiência entre os titulados","x":0.5,"xanchor":"center","font":{"size":"100vw","color":"white"}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","titlefont":{"color":"white"},"tickfont":{"color":"white"},"tickvals":[],"range":[2024,2025]},"yaxis":{"domain":[0,1],"automargin":true,"title":"N","titlefont":{"color":"white"},"tickfont":{"color":"white"}},"legend":{"title":"Legenda","titlefont":{"color":"white"},"font":{"color":"white"},"bgcolor":"black","bordercolor":"white","borderwidth":1,"orientation":"h","xanchor":"center","x":0.5},"plot_bgcolor":"black","paper_bgcolor":"black","font":{"color":"white"},"showlegend":true,"barmode":"stack","hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":true},"data":[{"type":"bar","marker":{"color":"rgba(31,119,180,1)","line":{"color":"rgba(31,119,180,1)"}},"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<p><br><br></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a></p>
+<p><br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br></p>
+<p><br><br><img src="index_files/figure-html/sintese-diversidade-1.png" alt="" width="70%" style="display: block; margin: auto;" /></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a></p>
+<p><br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br></p>
+<br><br>
+<div align="center">
+<div id="htmlwidget-38eab9c8c8232bed419d" style="width:100%;height:50vmin;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-38eab9c8c8232bed419d">{"x":{"visdat":{"7c8420cddc81":["function () ","plotlyVisDat"]},"cur_data":"7c8420cddc81","attrs":{"7c8420cddc81":{"x":{},"y":{},"color":"#8DD3C7","colors":"#8DD3C7","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar"}},"layout":{"height":"50vmin","margin":{"b":60,"l":60,"t":60,"r":60},"title":{"text":"Top-10 Instituições Colaboradoras Nacionais","x":0.5,"xanchor":"center","font":{"size":"100vw","color":"white"}},"xaxis":{"domain":[0,1],"automargin":true,"title":"N","titlefont":{"color":"white"},"tickfont":{"color":"white"},"tickvals":[0,1,2,3,4,5,6,7,8,9,10,11,12,13]},"yaxis":{"domain":[0,1],"automargin":true,"title":"","titlefont":{"color":"white"},"tickfont":{"color":"white"},"autorange":"reversed","type":"category","categoryorder":"array","categoryarray":["UNIVERSIDADE<br />FEDERAL DO MARANHÃO","CENTRO<br />UNIVERSITÁRIO AUGUSTO MOTTA","UNIVERSIDADE DO ESTADO<br />DO RIO DE JANEIRO","FUNDAÇÃO OSWALDO CRUZ - ESCOLA NACIONAL<br />DE SAÚDE PÚBLICA SERGIO AROUCA","INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E<br />TECNOLOGIA DO RIO DE JANEIRO","UNIVERSIDADE<br />DE SÃO PAULO"]},"plot_bgcolor":"black","paper_bgcolor":"black","font":{"color":"white"},"showlegend":false,"hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"x":[13,3,3,1,1,1],"y":["UNIVERSIDADE<br />FEDERAL DO MARANHÃO","CENTRO<br />UNIVERSITÁRIO AUGUSTO MOTTA","UNIVERSIDADE DO ESTADO<br />DO RIO DE JANEIRO","FUNDAÇÃO OSWALDO CRUZ - ESCOLA NACIONAL<br />DE SAÚDE PÚBLICA SERGIO AROUCA","INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E<br />TECNOLOGIA DO RIO DE JANEIRO","UNIVERSIDADE<br />DE SÃO PAULO"],"type":"bar","orientation":"h","name":"#8DD3C7","marker":{"color":"rgba(141,211,199,1)","line":{"color":"rgba(141,211,199,1)"}},"textfont":{"color":"rgba(141,211,199,1)"},"error_y":{"color":"rgba(141,211,199,1)"},"error_x":{"color":"rgba(141,211,199,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<p><br><br></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a></p>
+<br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br>
+<div align="center">
+<div id="htmlwidget-5e5919351908cb7255b6" style="width:100%;height:50vmin;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-5e5919351908cb7255b6">{"x":{"visdat":{"7c842b47a9fa":["function () ","plotlyVisDat"]},"cur_data":"7c842b47a9fa","attrs":{"7c842b47a9fa":{"x":{},"y":{},"color":"#8DD3C7","colors":"#8DD3C7","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar"}},"layout":{"height":"50vmin","margin":{"b":60,"l":60,"t":60,"r":60},"title":{"text":"Top-2 Instituições Colaboradoras Internacionais","x":0.5,"xanchor":"center","font":{"size":"100vw","color":"white"}},"xaxis":{"domain":[0,1],"automargin":true,"title":"N","titlefont":{"color":"white"},"tickfont":{"color":"white"},"tickvals":[0,1,2]},"yaxis":{"domain":[0,1],"automargin":true,"title":"","titlefont":{"color":"white"},"tickfont":{"color":"white"},"autorange":"reversed","type":"category","categoryorder":"array","categoryarray":["HOSPITAL DE LA SANTA<br />CREU I SANT PAU"]},"plot_bgcolor":"black","paper_bgcolor":"black","font":{"color":"white"},"showlegend":false,"hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"x":[2],"y":["HOSPITAL DE LA SANTA<br />CREU I SANT PAU"],"type":"bar","orientation":"h","name":"#8DD3C7","marker":{"color":"rgba(141,211,199,1)","line":{"color":"rgba(141,211,199,1)"}},"textfont":{"color":"rgba(141,211,199,1)"},"error_y":{"color":"rgba(141,211,199,1)"},"error_x":{"color":"rgba(141,211,199,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<p><br><br></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a></p>
+<br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br>
+<div align="center">
+<div id="htmlwidget-c0f1ff57f0301b50ef17" style="width:100%;height:50vmin;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-c0f1ff57f0301b50ef17">{"x":{"visdat":{"7c846de87248":["function () ","plotlyVisDat"]},"cur_data":"7c846de87248","attrs":{"7c846de87248":{"x":{},"y":{},"color":"#8DD3C7","colors":"#8DD3C7","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar"}},"layout":{"height":"50vmin","margin":{"b":60,"l":60,"t":60,"r":60},"title":{"text":"Top-2 Países com Colaboração","x":0.5,"xanchor":"center","font":{"size":"100vw","color":"white"}},"xaxis":{"domain":[0,1],"automargin":true,"title":"N","titlefont":{"color":"white"},"tickfont":{"color":"white"},"tickvals":[0,1,2]},"yaxis":{"domain":[0,1],"automargin":true,"title":"","titlefont":{"color":"white"},"tickfont":{"color":"white"},"autorange":"reversed","type":"category","categoryorder":"array","categoryarray":["Espanha"]},"plot_bgcolor":"black","paper_bgcolor":"black","font":{"color":"white"},"showlegend":false,"hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"x":[2],"y":["Espanha"],"type":"bar","orientation":"h","name":"#8DD3C7","marker":{"color":"rgba(141,211,199,1)","line":{"color":"rgba(141,211,199,1)"}},"textfont":{"color":"rgba(141,211,199,1)"},"error_y":{"color":"rgba(141,211,199,1)"},"error_x":{"color":"rgba(141,211,199,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<p><br><br></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a></p>
+<p><br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br></p>
+<p><br><br><img src="index_files/figure-html/sintese-rede-1.png" alt="" width="70%" style="display: block; margin: auto;" /></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a></p>
+<p><br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br><img src="index_files/figure-html/sintese-rede-2.png" alt="" width="70%" style="display: block; margin: auto;" /></p>
+<p><strong>Fontes</strong>: <a
+href="https://sucupira.capes.gov.br"><strong>Plataforma
+Sucupira</strong></a></p>
+<p><br><a style="float:right" href="#top"><b>Início  </b>
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM385 231c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-71-71V376c0 13.3-10.7 24-24 24s-24-10.7-24-24V193.9l-71 71c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9L239 119c9.4-9.4 24.6-9.4 33.9 0L385 231z"/></svg>
+</a><br></p>
+<p><br></p>
+
+<!--script for generating HORIZONTAL LINE-->
+<hr style="height:10px;border-width:0;color:black;background-color:black">
+
+<br>
+
+<div style="text-align: center; vertical-align: baseline">
+  <p>Copyright &copy; 2021-<script type="text/javascript">document.write( new Date().getFullYear() );</script> Arthur de Sá Ferreira, DSc. Todos os direitos reservados. Última atualização em <span id="datetime"></span><script>var dt = new Date().toLocaleDateString(); document.getElementById("datetime").innerHTML=dt.toLocaleString();</script>.<p/></div>
+
+<div style="text-align: center; vertical-align: baseline;">
+  <p><b>Observatório</b> por <a id="cy-effective-orcid-url" class="underline" href="https://orcid.org/0000-0001-7014-2002" target="orcid.widget" rel="me noopener noreferrer" style="vertical-align: baseline;"> <img src="https://orcid.org/sites/default/files/images/orcid_16x16.png" style="width: 1em; margin-inline-start: 0.5em" alt="ORCID iD icon"/> Arthur de Sá Ferreira</a> está licenciado sob <a rel="license" data-spdx="Apache-2.0" href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a></p>
+</div>
+
+<div style="text-align: center; vertical-align: baseline;">
+  <img style="vertical-align: center" width="1.5%" src="https://raw.githubusercontent.com/rstudio/hex-stickers/main/thumbs/RStudio.png"> Desenvolvido em <a href="https://www.rstudio.com/" target="_blank">RStudio</a> usando <a href="https://rmarkdown.rstudio.com" target="_blank">R Markdown</a>
+</div>
+
+<br>
+
+<!--print ZENODO citation-->
+<div style="text-align: center; vertical-align: baseline;">
+<a href="https://doi.org/10.5281/zenodo.8322622"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.8322622.svg" alt="DOI"></a>
+</div>
+
+
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
